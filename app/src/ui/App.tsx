@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ABILITY_RULES, DREAD_TIERS } from '../data/abilities';
 import { VIEWER_BASE, VIEWERS_PER_SQUARED_DREAD } from '../data/balance';
 import { DIALOGUE } from '../data/dialogue';
+import { COMBOS } from '../data/layers';
 import { ROOMS } from '../data/rooms';
 import { GameSession } from '../session/GameSession';
 import type { StageGameFactory, StageGameHandle } from '../session/gameFactory';
@@ -14,7 +15,7 @@ const ABILITIES: AbilityId[] = ['nudge', 'flicker', 'knock', 'whisper', 'blackou
 const REJECT_TEXT: Record<RejectReason, string> = {
   drifting: 'The Hush is still drifting.', cooldown: 'That ability is resting.', presence: 'Not enough Presence.', locked: 'That ability has not unlocked yet.',
   target: 'That target is not available here.', light_off: 'The light is already out.', dread: 'Scream needs more Dread.', objective: 'Wren needs to investigate three rooms.',
-  room: 'Scream only works from the Studio.', streamer: 'Wait until Wren is streaming at the desk.', ending: 'The night has ended.',
+  room: 'Scream only works from the Studio.', streamer: 'Wait until Wren is streaming at the desk.', ending: 'The night has ended.', secured: 'Wren has blocked that. Try something else.',
 };
 
 const SCREAM_NEEDS: Partial<Record<RejectReason, string>> = {
@@ -33,7 +34,8 @@ function meterReason(events: readonly SimEvent[]): string | null {
     if (perceived.repeat > 1) reasons.push('repeated here');
     if (perceived.ability === 'nudge' && perceived.perception === 1) reasons.push('she saw it move');
     if (reasons.length === 0) reasons.push(perceived.pacing > 1 ? 'good timing' : 'fresh scare');
-    return `Dread +${perceived.dreadGain.toFixed(1)}, Suspicion +${perceived.suspicionGain.toFixed(1)}: ${reasons.join(', ')}`;
+    const combo = perceived.combo ? `COMBO ${COMBOS[perceived.combo].name}! ` : '';
+    return `${combo}Dread +${perceived.dreadGain.toFixed(1)}, Suspicion +${perceived.suspicionGain.toFixed(1)}: ${reasons.join(', ')}`;
   }
   const used = events.find((event) => event.type === 'abilityUsed');
   if (used?.type !== 'abilityUsed' || used.ability === 'scream') return null;
@@ -52,6 +54,7 @@ function captionFor(event: SimEvent): string | null {
   if (event.type === 'line') return DIALOGUE[event.lineId as keyof typeof DIALOGUE] ?? event.lineId;
   if (event.type === 'investigationStarted') return `Wren: “What was that?” ${ROOMS[event.room].name}.`;
   if (event.type === 'lightChanged' && event.on) return `The light is back on in the ${ROOMS[event.room].name}.`;
+  if (event.type === 'perceived' && event.combo) return `Combo: ${COMBOS[event.combo].name}. ${event.combo === 'lightsOut' ? 'Wren freezes in the dark.' : event.combo === 'behindYou' ? 'She turns, and it is there.' : 'She doubts her own eyes.'}`;
   if (event.type === 'tierReached') return TIER_CAPTIONS[event.tier];
   if (event.type === 'objectiveComplete') return OBJECTIVE_CAPTIONS[event.objective];
   if (event.type === 'screamStarted') return 'The house falls quiet.';
@@ -301,8 +304,9 @@ export function App({ gameFactory }: { gameFactory: StageGameFactory }) {
               <p className="settings-caption">Captions stay on for every meaningful sound.</p>
               <button className="primary-button" onClick={returnFromSettings}>Back</button>
             </section>}
-            {screen === 'pause' && <section className="modal-card" aria-labelledby="pause-heading">
+            {screen === 'pause' && <section className="modal-card pause-card" aria-labelledby="pause-heading">
               <p className="eyebrow">THE STREAM IS PAUSED</p><h1 id="pause-heading">Take a breath</h1>
+              <ul className="combo-list" aria-label="Combos">{Object.values(COMBOS).map((combo) => <li key={combo.name}><b>{combo.name}</b> {ABILITIES.indexOf(combo.first) + 1} {combo.first} → {ABILITIES.indexOf(combo.then) + 1} {combo.then}<span>{combo.hint}</span></li>)}<li><b>Remember</b> Same room as Wren, 1 to 10 seconds apart, once per room.<span>She blocks what you overuse, and finds a torch if you keep killing the lights.</span></li></ul>
               <button className="primary-button" onClick={() => { session.resume(); setScreen('night'); }}>Resume night</button>
               <button className="quiet-button" onClick={openSettings}>Settings</button>
               <button className="quiet-button" onClick={() => { session.pause(); setScreen('title'); }}>Leave to title</button>
@@ -334,9 +338,10 @@ export function App({ gameFactory }: { gameFactory: StageGameFactory }) {
               const locked = ability === 'scream' ? screamFailure !== null : snapshot.tier < rule.tier;
               const detail = ability === 'scream' ? (screamFailure ? SCREAM_NEEDS[screamFailure] : 'Ready')
                 : locked ? `Needs Dread ${DREAD_TIERS[rule.tier]!.at}` : cooldown > 0 ? `${Math.ceil(cooldown / 1000)} s` : `${rule.presence} Presence`;
+              const combo = !locked && cooldown === 0 && snapshot.presence >= rule.presence && session.readyCombo(ability) !== null;
               const waiting = !locked && (cooldown > 0 || snapshot.presence < rule.presence);
-              return <button key={ability} className={`ability-button ${selected === ability ? 'is-selected' : ''} ${locked ? 'is-locked' : ''} ${waiting ? 'is-waiting' : ''}`} onClick={() => chooseAbility(ability)} aria-pressed={selected === ability}>
-                <kbd>{index + 1}</kbd><strong>{ability[0]!.toUpperCase()}{ability.slice(1)}</strong><small>{detail}</small>
+              return <button key={ability} className={`ability-button ${selected === ability ? 'is-selected' : ''} ${locked ? 'is-locked' : ''} ${waiting ? 'is-waiting' : ''} ${combo ? 'is-combo' : ''}`} onClick={() => chooseAbility(ability)} aria-pressed={selected === ability}>
+                <kbd>{index + 1}</kbd><strong>{ability[0]!.toUpperCase()}{ability.slice(1)}</strong><small>{combo ? 'COMBO READY' : detail}</small>
               </button>;
             })}</div>
           </section>

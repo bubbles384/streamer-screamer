@@ -218,6 +218,10 @@ class NightScene extends Phaser.Scene {
       const offset = shaking ? Math.sin(effect.ageMs / 25) * 5 : 0;
       this.drawAnchor(graphics, id, anchor.x + offset, anchor.y, anchor.width, anchor.height, state.lights[anchor.room] ?? true);
     }
+    for (const id of state.secured) {
+      const { x, y } = ANCHORS[id];
+      graphics.lineStyle(12, 0x9a7a52, 1).lineBetween(x - 46, y - 24, x + 46, y + 24).lineBetween(x - 46, y + 24, x + 46, y - 24);
+    }
     for (const roomId of ROOM_ORDER) {
       const room = ROOMS[roomId];
       const flicker = this.effects.find((entry) => entry.ability === 'flicker' && entry.room === roomId);
@@ -254,6 +258,11 @@ class NightScene extends Phaser.Scene {
       const fromX = STAIRS_X[from];
       const toX = STAIRS_X[to];
       graphics.lineStyle(2, 0xaaa08e, 0.5).lineBetween(fromX, ROOMS[from].floorY - 100, toX, ROOMS[to].floorY - 100);
+    }
+    if (state.torch && !state.ending) {
+      const reach = wren.facing * 250;
+      graphics.fillStyle(0xf3e3b0, 0.2).fillTriangle(drawnX + wren.facing * 40, wrenY - 130, drawnX + reach, wrenY - 215, drawnX + reach, wrenY - 25);
+      graphics.fillStyle(0xf3e3b0, 1).fillRect(drawnX + wren.facing * 40 - 12, wrenY - 136, 24, 12);
     }
     // Shapes below are drawn around a foot position of (0, 0), then scaled to Wren's 264 px height.
     graphics.save();

@@ -32,6 +32,12 @@ export function createInitialState(seed = 1): GameState {
     lastPerceivedAbility: null,
     lastEventRoom: null,
     pendingStimuli: [],
+    setup: null,
+    combosUsed: [],
+    anchorUses: {},
+    secured: [],
+    blackoutsNoticed: 0,
+    torch: false,
     wren: {
       state: 'STREAMING',
       room: 'studio',
@@ -62,6 +68,10 @@ export function cloneGameState(state: GameState): GameState {
     blackoutMs: { ...state.blackoutMs },
     drift: state.drift ? { ...state.drift } : null,
     pendingStimuli: state.pendingStimuli.map((stimulus) => ({ ...stimulus })),
+    setup: state.setup ? { ...state.setup } : null,
+    combosUsed: [...state.combosUsed],
+    anchorUses: { ...state.anchorUses },
+    secured: [...state.secured],
     wren: { ...state.wren, movement: state.wren.movement ? {
       ...state.wren.movement,
       route: [...state.wren.movement.route],

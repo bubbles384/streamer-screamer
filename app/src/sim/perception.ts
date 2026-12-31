@@ -1,12 +1,15 @@
-import { DREAD_EARLY_CAP, DREAD_MAX, SUSPICION_MAX, UNPERCEIVED_BELOW } from '../data/balance';
+import { CROWDING_MS, DREAD_EARLY_CAP, DREAD_MAX, SUSPICION_MAX, UNPERCEIVED_BELOW } from '../data/balance';
+import { COMBOS } from '../data/layers';
 import { calculateGains, calculatePerception } from './formulas';
+import { readyCombo, rememberScare } from './layers';
 import { latchTier, updateObjectives } from './objectives';
-import type { GameState, Stimulus, SimEvent } from './types';
+import type { ComboId, GameState, Stimulus, SimEvent } from './types';
 
 export interface PerceivedStimulus extends Stimulus {
   perception: number;
   dreadGain: number;
   suspicionGain: number;
+  combo: ComboId | null;
 }
 
 export function resolvePerception(state: GameState, stimulus: Stimulus, events: SimEvent[], globalView = false): PerceivedStimulus | null {
@@ -15,15 +18,19 @@ export function resolvePerception(state: GameState, stimulus: Stimulus, events: 
 
   const pairKey = `${stimulus.room}.${stimulus.ability}` as const;
   const pair = state.novelty[pairKey] ?? { uses: 0, lastUsedAtMs: state.clockMs };
-  const sinceLastEventMs = state.lastPerceivedAbility === null ? null : state.clockMs - state.lastPerceivedAtMs;
+  const combo = stimulus.room === state.hushRoom ? readyCombo(state, stimulus.ability) : null;
+  const elapsedMs = state.lastPerceivedAbility === null ? null : state.clockMs - state.lastPerceivedAtMs;
+  // A combo's second half is meant to be quick, so it is never treated as crowding.
+  const sinceLastEventMs = combo && elapsedMs !== null ? Math.max(elapsedMs, CROWDING_MS) : elapsedMs;
   const gains = calculateGains({
     ability: stimulus.ability,
     perception,
     priorUses: pair.uses,
     sinceLastEventMs,
     lastAbility: state.lastPerceivedAbility,
-    dark: !state.lights[state.wren.room],
-    witnessed: stimulus.ability === 'nudge' && perception === 1,
+    dark: !state.lights[state.wren.room] && !state.torch,
+    comboDread: combo ? COMBOS[combo].dread : 1,
+    witnessed: stimulus.ability === 'nudge' && perception === 1 && combo !== 'trickOfTheLight',
     dreadBefore: state.dread,
   });
 
@@ -51,6 +58,7 @@ export function resolvePerception(state: GameState, stimulus: Stimulus, events: 
     darkness: gains.darkness,
     repeat: gains.repeat,
     fear: gains.fear,
+    combo,
   });
 
   if (!state.warnings.suspicion50 && state.suspicion >= 50) {
@@ -62,7 +70,8 @@ export function resolvePerception(state: GameState, stimulus: Stimulus, events: 
     events.push({ type: 'line', lineId: 'suspicion-75' });
   }
 
+  rememberScare(state, stimulus, combo, gains.pacing < 1, events);
   latchTier(state, events);
   updateObjectives(state, events);
-  return { ...stimulus, perception, dreadGain: state.dread - dreadBefore, suspicionGain: state.suspicion - suspicionBefore };
+  return { ...stimulus, combo, perception, dreadGain: state.dread - dreadBefore, suspicionGain: state.suspicion - suspicionBefore };
 }

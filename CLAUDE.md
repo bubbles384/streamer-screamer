@@ -14,6 +14,7 @@ Design documents are complete. M0 Foundation and M1 Simulation are complete unde
 | Architecture, types, tests, budgets | `docs/TECHNICAL_SPEC.md` |
 | How something looks, sounds or moves | `docs/ASSET_BIBLE.md` |
 | Asset IDs, files, sizes, status | `docs/ASSET_MANIFEST.md` |
+| How to make or source art and sound | `docs/ASSET_GUIDE.md` |
 | What to build next | `docs/ROADMAP.md` |
 
 If they conflict, the GDD wins on behaviour, the spec on architecture and the Bible on style. Fix the conflict in the same change.

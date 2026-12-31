@@ -90,11 +90,13 @@ type SimEvent =
   | { type: 'tierReached'; tier: 1 | 2 | 3 }
   | { type: 'objectiveComplete'; objective: 1 | 2 | 3 }
   | { type: 'lightChanged'; room: RoomId; on: boolean }
+  | { type: 'secured'; anchor: AnchorId }
+  | { type: 'torchTaken' }
   | { type: 'line'; lineId: string }
   | { type: 'ended'; outcome: Outcome };
 ```
 
-`RejectReason` is a closed union (`drifting`, `cooldown`, `presence`, `locked`, `target`, and one per unmet Scream condition). The interface maps each to a message.
+`RejectReason` is a closed union (`drifting`, `cooldown`, `presence`, `locked`, `target`, `light_off`, `secured`, `ending`, and one per unmet Scream condition). The interface maps each to a message.
 
 ## 5. Rendering
 
@@ -134,7 +136,7 @@ Order within a tick:
 7. Update objectives.
 8. Check endings: Scream begun, then Suspicion at 100, then clock at 10:00.
 
-Each system is a function over state in its own file: `presence`, `perception`, `meters`, `streamer`, `objectives`, `endings`. All constants come from `data/balance.ts`.
+Each system is a function over state in its own file: `presence`, `perception`, `meters`, `streamer`, `objectives`, `endings`, `layers` (combos and Wren's adaptation). All constants come from `data/balance.ts`.
 
 Randomness uses one seeded generator stored in the state. Cosmetic variation (chat, sound variants) uses a separate generator so it cannot change outcomes.
 
@@ -167,8 +169,8 @@ House clicks go through Phaser hit areas; everything else is DOM. Keyboard input
 | Simulation tick | Under 1 ms |
 | JavaScript | 600 KB compressed or less, Phaser included |
 | Asset download, one audio format | 12 MB or less (sum of manifest ceilings) |
-| Decoded audio | About 103 MB |
-| Uncompressed textures | About 54 MB, excluding placeholders |
+| Decoded audio | About 104 MB |
+| Uncompressed textures | About 55 MB, excluding placeholders |
 | Browsers | Latest two versions of Chrome, Edge, Firefox and Safari |
 
 ## 12. Testing
@@ -183,7 +185,7 @@ House clicks go through Phaser hit areas; everything else is DOM. Keyboard input
 | Browser | Start a night, drift, use an ability by mouse and by keyboard, pause, reach each ending by seed, resize, no console errors |
 | Manual | Audio sync and loudness, flash limit, fear pacing, screen-reader labels on menus |
 
-Bots run in shards in parallel so the full automated suite stays short. Browser tests use `?seed=` and a session handle exposed only in the test build. Rules are written test-first.
+Bots run in shards in parallel so the full automated suite stays short. Set `E2E_PORT` when two checkouts run browser tests at once. Browser tests use `?seed=` and a session handle exposed only in the test build. Rules are written test-first.
 
 ## 13. Security and privacy
 

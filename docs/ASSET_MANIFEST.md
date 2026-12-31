@@ -17,10 +17,10 @@ Version 1.0, 2026-12-31. The production checklist for every shipped file. Descri
 
 | Group | Assets | Max KB |
 |---|---|---|
-| Visual | 80 | 5956 |
-| Audio (one format) | 46 | 5250 |
+| Visual | 82 | 5996 |
+| Audio (one format) | 49 | 5300 |
 | Fonts | 2 | 120 |
-| **Total** | 128 | 11326 |
+| **Total** | 133 | 11416 |
 
 ## Visual files
 
@@ -106,6 +106,8 @@ Version 1.0, 2026-12-31. The production checklist for every shipped file. Descri
 | `UI_LOGO` | `ui/ui_logo.svg` | 960x320 | 1 | 960x320 | SVG | Title screen and results | 24 | B | todo |  |
 | `UI_FAVICON` | `ui/ui_favicon.svg` | 64x64 | 1 | 64x64 | SVG | Browser tab | 6 | B | todo |  |
 | `UI_SHARE` | `ui/ui_share.png` | 1200x630 | 1 | 1200x630 | PNG | Link preview image | 900 | D | todo |  |
+| `VFX_SECURED` | `vfx/vfx_secured.webp` | 128x80 | 1 | 128x80 | WebP | Drawn over an anchor Wren has blocked | 10 | B | todo |  |
+| `VFX_TORCH` | `vfx/vfx_torch.webp` | 320x240 | 1 | 320x240 | WebP | Additive beam from Wren once she carries the torch; mirrored in code | 30 | B | todo |  |
 
 ## Audio files
 
@@ -159,6 +161,9 @@ Each ID ships as `.ogg` and `.m4a`.
 | `SFX_UI_UNLOCK` | `sfx/sfx_ui_unlock` | 1 s | mono | no | OGG + M4A | Ability unlocked | 20 | C | todo |  |
 | `SFX_UI_OBJECTIVE` | `sfx/sfx_ui_objective` | 1 s | mono | no | OGG + M4A | Objective complete | 20 | C | todo |  |
 | `SFX_UI_CHAT` | `sfx/sfx_ui_chat` | 0.1 s | mono | no | OGG + M4A | New chat burst | 10 | C | todo |  |
+| `SFX_SECURE` | `sfx/sfx_secure` | 1.5 s | mono | no | OGG + M4A | Wren blocks an overused object | 20 | C | todo |  |
+| `SFX_TORCH` | `sfx/sfx_torch` | 0.4 s | mono | no | OGG + M4A | Wren takes the torch | 10 | C | todo |  |
+| `SFX_COMBO` | `sfx/sfx_combo` | 1.5 s | mono | no | OGG + M4A | A combo lands | 20 | C | todo |  |
 
 ## Font files
 

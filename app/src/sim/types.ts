@@ -1,15 +1,17 @@
 import type { ABILITY_RULES } from '../data/abilities';
 import type { ANCHORS } from '../data/anchors';
+import type { COMBOS } from '../data/layers';
 import type { ROOMS } from '../data/rooms';
 
 export type RoomId = keyof typeof ROOMS;
 export type AbilityId = keyof typeof ABILITY_RULES;
 export type AnchorId = keyof typeof ANCHORS;
+export type ComboId = keyof typeof COMBOS;
 export type StreamerState = 'STREAMING' | 'REACTING' | 'INVESTIGATING' | 'RESTORING' | 'ON_BREAK'
   | 'RETURNING' | 'FLEEING' | 'SCREAMING' | 'WALKING_OUT' | 'SIGNING_OFF';
 export type Outcome = 'clipped' | 'walkout' | 'signed_off';
 export type RejectReason = 'drifting' | 'cooldown' | 'presence' | 'locked' | 'target' | 'light_off'
-  | 'dread' | 'objective' | 'room' | 'streamer' | 'ending';
+  | 'dread' | 'objective' | 'room' | 'streamer' | 'ending' | 'secured';
 
 export type Command =
   | { type: 'drift'; room: RoomId }
@@ -70,6 +72,13 @@ export interface GameState {
   lastPerceivedAbility: AbilityId | null;
   lastEventRoom: RoomId | null;
   pendingStimuli: Stimulus[];
+  /** The last scare, if it can open a combo. */
+  setup: { ability: AbilityId; room: RoomId; atMs: number } | null;
+  combosUsed: Array<`${RoomId}.${ComboId}`>;
+  anchorUses: Partial<Record<AnchorId, number>>;
+  secured: AnchorId[];
+  blackoutsNoticed: number;
+  torch: boolean;
   wren: WrenState;
   objectives: {
     unsettled: boolean;
@@ -88,7 +97,9 @@ export type SimEvent =
   | { type: 'abilityUsed'; ability: AbilityId; room: RoomId; anchor?: AnchorId }
   | { type: 'commandRejected'; reason: RejectReason; ability?: AbilityId }
   | { type: 'drifted'; from: RoomId; to: RoomId }
-  | { type: 'perceived'; ability: AbilityId; room: RoomId; perception: number; dreadGain: number; suspicionGain: number; dread: number; suspicion: number; novelty: number; pacing: number; darkness: number; repeat: number; fear: number }
+  | { type: 'perceived'; ability: AbilityId; room: RoomId; perception: number; dreadGain: number; suspicionGain: number; dread: number; suspicion: number; novelty: number; pacing: number; darkness: number; repeat: number; fear: number; combo: ComboId | null }
+  | { type: 'secured'; anchor: AnchorId }
+  | { type: 'torchTaken' }
   | { type: 'streamerState'; from: StreamerState; to: StreamerState }
   | { type: 'tierReached'; tier: 1 | 2 | 3 }
   | { type: 'objectiveComplete'; objective: 1 | 2 | 3 }

@@ -1,5 +1,5 @@
 import { ABILITY_RULES } from '../data/abilities';
-import { HEARING_BY_HOPS } from '../data/balance';
+import { CROWDING_MS, HEARING_BY_HOPS } from '../data/balance';
 import { roomDistance } from '../data/rooms';
 import type { AbilityId, RoomId } from './types';
 
@@ -19,13 +19,13 @@ export function noveltyFactors(priorUses: number): { dread: number; suspicion: n
 
 export function pacingFactor(sinceLastEventMs: number | null, ability: AbilityId, lastAbility: AbilityId | null): number {
   if (sinceLastEventMs === null) return 1;
-  if (sinceLastEventMs < 4000) return 0.5;
+  if (sinceLastEventMs < CROWDING_MS) return 0.5;
   if (sinceLastEventMs <= 20_000 && ability !== lastAbility) return 1.3;
   return 1;
 }
 
 export function crowdingFactor(sinceLastEventMs: number | null): number {
-  return sinceLastEventMs !== null && sinceLastEventMs < 4000 ? 1.5 : 1;
+  return sinceLastEventMs !== null && sinceLastEventMs < CROWDING_MS ? 1.5 : 1;
 }
 
 export interface GainInput {
@@ -37,6 +37,7 @@ export interface GainInput {
   dark: boolean;
   witnessed: boolean;
   dreadBefore: number;
+  comboDread?: number;
 }
 
 export interface GainResult {
@@ -56,7 +57,7 @@ export function calculateGains(input: GainInput): GainResult {
   const darkness = input.dark ? 1.25 : 1;
   const crowding = crowdingFactor(input.sinceLastEventMs);
   const witnessed = input.witnessed ? 1.5 : 1;
-  const dread = ability.dread * input.perception * novelty.dread * pacing * darkness;
+  const dread = ability.dread * input.perception * novelty.dread * pacing * darkness * (input.comboDread ?? 1);
   const fear = input.dreadBefore + dread >= 50 ? 0.5 : 1;
   const suspicion = ability.suspicion * Math.max(input.perception, 0.5) * novelty.suspicion * crowding * witnessed * fear;
   return { dread, suspicion, novelty: novelty.dread, repeat: novelty.suspicion, pacing, darkness, fear };

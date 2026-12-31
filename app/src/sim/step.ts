@@ -85,6 +85,10 @@ function applyUse(state: GameState, command: Extract<Command, { type: 'use' }>, 
       reject(events, 'target', ability);
       return false;
     }
+    if (state.secured.includes(anchor)) {
+      reject(events, 'secured', ability);
+      return false;
+    }
     if ((ability === 'flicker' || ability === 'blackout') && !state.lights[target.room]) {
       reject(events, 'light_off', ability);
       return false;

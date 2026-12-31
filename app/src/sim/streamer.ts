@@ -11,6 +11,8 @@ import {
   TICK_MS,
 } from '../data/balance';
 import { ROOMS, shortestRoomRoute, STAIRS_TRAVEL_MS, STAIRS_X } from '../data/rooms';
+import { FREEZE_MS } from '../data/layers';
+import { secureHabits } from './layers';
 import type { PerceivedStimulus } from './perception';
 import { nextRandom } from './random';
 import { registerInvestigation } from './objectives';
@@ -123,11 +125,12 @@ function beginReaction(state: GameState, stimulus: PerceivedStimulus, events: Si
   const sameRoom = stimulus.perception === 1 && stimulus.room === state.wren.room;
   const recentInvestigation = state.wren.lastInvestigationMs !== null
     && state.clockMs - state.wren.lastInvestigationMs < INVESTIGATION_COOLDOWN_MS;
-  const flee = state.tier >= 2 && sameRoom && state.wren.room !== 'studio' && stimulus.dreadGain >= 8;
-  const investigate = flee || (!recentInvestigation && score >= 0.3);
+  const frozen = stimulus.combo === 'lightsOut';
+  const flee = !frozen && state.tier >= 2 && sameRoom && state.wren.room !== 'studio' && stimulus.dreadGain >= 8;
+  const investigate = !frozen && (flee || (!recentInvestigation && score >= 0.3));
 
   state.wren.pendingDecision = { room: stimulus.room, ability: stimulus.ability, anchor: stimulus.anchor, investigate, flee, score, jitter };
-  state.wren.stateTimerMs = stimulus.dreadGain >= 4 ? REACTION_STARTLE_MS : REACTION_GLANCE_MS;
+  state.wren.stateTimerMs = frozen ? FREEZE_MS : stimulus.dreadGain >= 4 ? REACTION_STARTLE_MS : REACTION_GLANCE_MS;
   setState(state, 'REACTING', events);
 }
 
@@ -233,6 +236,7 @@ export function advanceStreamer(state: GameState, events: SimEvent[]): void {
   if (state.wren.state === 'INVESTIGATING' || state.wren.state === 'ON_BREAK') {
     state.wren.stateTimerMs -= TICK_MS;
     if (state.wren.stateTimerMs > 0) return;
+    if (state.wren.state === 'INVESTIGATING') secureHabits(state, events);
     restoreThen(state, 'return', events);
     return;
   }

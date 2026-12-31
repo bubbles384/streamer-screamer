@@ -148,6 +148,8 @@ Dimensions are per frame. "Purpose" is how the game uses the asset.
 | `VFX_MOTE` | 16x16 | 1 | WebP | Dust speck | ST-FX | Ambient particles |
 | `VFX_STATIC` | 480x270 | 4 | WebP | Compression blocks and scan noise, low contrast | ST-FX | Feed distortion, 8 fps; one still frame in reduced-flash mode |
 | `VFX_VIGNETTE` | 960x540 | 1 | WebP | Soft black edge | ST-FX | Dread vignette, scaled to the canvas; alpha follows Dread |
+| `VFX_SECURED` | 128x80 | 1 | WebP | Two crossed boards, nailed at a hurried angle | ST-PROP | Drawn over an anchor Wren has blocked |
+| `VFX_TORCH` | 320x240 | 1 | WebP | Soft warm torch cone, narrow at the left, dust in the beam | ST-FX | Additive beam from Wren once she carries the torch; mirrored in code |
 
 ### Interface artwork
 
@@ -270,6 +272,9 @@ Style for all: dry, tactile, close-miked. Format: OGG + M4A.
 | `SFX_UI_UNLOCK` | 1 s | mono | no | Low bowed note | Ability unlocked |
 | `SFX_UI_OBJECTIVE` | 1 s | mono | no | Tape-stop chirp | Objective complete |
 | `SFX_UI_CHAT` | 0.1 s | mono | no | Soft tick | New chat burst |
+| `SFX_SECURE` | 1.5 s | mono | no | Board dragged into place and two hammer blows | Wren blocks an overused object |
+| `SFX_TORCH` | 0.4 s | mono | no | Plastic torch switch click | Wren takes the torch |
+| `SFX_COMBO` | 1.5 s | mono | no | Low reversed swell ending in silence | A combo lands |
 
 ### Voice
 

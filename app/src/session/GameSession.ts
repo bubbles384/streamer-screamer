@@ -2,7 +2,8 @@ import { TICK_MS } from '../data/balance';
 import { cloneGameState, createInitialState } from '../sim/createState';
 import { screamFailure, step } from '../sim/step';
 import { winRank } from '../sim/endings';
-import type { Command, GameState, SimEvent } from '../sim/types';
+import { readyCombo } from '../sim/layers';
+import type { AbilityId, Command, GameState, SimEvent } from '../sim/types';
 
 type EventListener = (events: readonly SimEvent[], snapshot: GameState) => void;
 
@@ -61,6 +62,10 @@ export class GameSession {
 
   screamFailure() {
     return screamFailure(this.current);
+  }
+
+  readyCombo(ability: AbilityId) {
+    return readyCombo(this.current, ability);
   }
 
   winRank(): 'A' | 'B' | 'C' {

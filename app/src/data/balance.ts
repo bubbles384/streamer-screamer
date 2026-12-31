@@ -1,5 +1,6 @@
 export const TICK_MS = 50;
 export const DRIFT_MS_PER_HOP = 1000;
+export const CROWDING_MS = 4000;
 export const CHAT_EVENT_WINDOW_MS = 8000;
 export const NIGHT_LIMIT_MS = 600_000;
 export const WRAP_WARNING_MS = 540_000;

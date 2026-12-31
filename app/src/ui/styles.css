@@ -25,6 +25,11 @@ button { color: inherit; }
 .screen-overlay--settings, .screen-overlay--pause, .screen-overlay--results { background: rgb(7 9 14 / 74%); }
 .modal-card { width: 640px; padding: 38px 44px; border: 1px solid rgb(232 225 211 / 22%); background: linear-gradient(145deg, rgb(35 41 56 / 98%), rgb(18 22 32 / 98%)); box-shadow: 0 24px 90px rgb(0 0 0 / 42%); pointer-events: auto; }
 .title-card { width: 780px; text-align: center; padding: 48px 56px 38px; }
+.pause-card { width: 860px; }
+.combo-list { margin: 0 0 10px; padding: 0; list-style: none; font-size: 21px; line-height: 1.4; }
+.combo-list li { padding: 9px 0; border-top: 1px solid rgb(232 225 211 / 18%); }
+.combo-list b { margin-right: 10px; color: #e0a458; }
+.combo-list span { display: block; color: #c1c4ce; }
 .results-card { width: 720px; }
 .eyebrow { color: #a9d6c2; font-size: 20px; font-weight: 700; letter-spacing: 3px; }
 .modal-card h1 { margin: 14px 0 18px; color: #eee8dc; font-size: 38px; line-height: 1.12; letter-spacing: 1px; }
@@ -78,6 +83,8 @@ button { color: inherit; }
 .ability-button.is-selected { border-color: #a9d6c2; outline: 3px solid #a9d6c2; background: #273a3b; }
 .ability-button.is-waiting { background: #191d27; color: #a3a8b3; }
 .ability-button.is-locked { background: #12151d; border-style: dashed; color: #8a90a0; }
+.ability-button.is-combo { border-color: #e0a458; outline: 3px solid #e0a458; background: #40301d; }
+.ability-button.is-combo small { color: #f0bd78; font-weight: 700; }
 .ability-button kbd { color: #a9d6c2; font: 700 20px Arial, sans-serif; }
 .ability-button strong { font-size: 24px; }
 .ability-button small { font-size: 20px; white-space: nowrap; }

@@ -1,6 +1,6 @@
 # STREAMER SCREAMER: Game Design Document
 
-Version 1.0, 2026-12-31. This document owns the rules and every gameplay number. If another document disagrees on behaviour, this one wins.
+Version 1.1, 2026-12-31. This document owns the rules and every gameplay number. If another document disagrees on behaviour, this one wins.
 
 ## 1. Concept
 
@@ -179,6 +179,18 @@ The Hush drifts between rooms at 1 s per hop and cannot act while drifting. Drif
 - **Blackout** turns the room dark for 40 s or until Wren restores it. The light must be on.
 - **Lure** abilities are more likely to make her investigate (section 8.3).
 
+### Combos
+
+Some pairs of scares are stronger together. Both must happen in the room Wren is in, the second 1 to 10 s after the first with no other perceived scare between them. The second scare is never treated as crowding. A scare that was itself crowded cannot open a combo. Each combo works once per room each night.
+
+| Combo | Pair | Dread of the second scare | Extra effect | Also needs |
+|---|---|---|---|---|
+| Lights Out | Blackout, Whisper | x2 | Wren freezes for 5 s and does not investigate | Room still dark, no torch |
+| Behind You | Knock, Apparition | x1.5 | none | A surface she can see. Not possible in the Studio, because the webcam needs her in STREAMING |
+| Trick of the Light | Flicker, Nudge | x1.5 | The witnessed penalty does not apply | none |
+
+The ability button shows "COMBO READY" while a combo is available. The pause screen lists all three.
+
 ### The Scream
 
 Available when **all** of these hold: Dread is 80 or more, objective 2 is complete, The Hush is in the Studio, Wren is in STREAMING, and Presence is 60 or more. The ability button names the first unmet condition.
@@ -235,7 +247,12 @@ In practice, a Knock on the Landing always draws her at tier 0, one in the Livin
 - **Warnings:** she speaks at Suspicion 50 ("Okay, that's a pattern.") and 75 ("If someone is in my house, I'm leaving.").
 - **Fairness:** she never knows The Hush's position. Decisions use only perceived events.
 
-### 8.5 The feed and chat
+### 8.5 Wren adapts
+
+- **Blocking:** when an object has been used for 2 perceived Knocks or Nudges, Wren says she is watching it. The next time she finishes investigating that room, she blocks it for the rest of the night. Using a blocked object is refused and costs nothing. Because she must investigate the room first, it already counts for objective 2 and the night stays winnable.
+- **Torch:** on the third perceived Blackout she takes a torch for the rest of the night. Dark rooms then give no Dread bonus and Lights Out stops working. The Hush still regenerates faster in the dark.
+
+### 8.6 The feed and chat
 
 At the desk the feed shows her face; anywhere else it shows an empty chair. Losing sight of her face is the price of luring her out.
 
@@ -320,9 +337,11 @@ Measured on the real M1 simulation, 40 seeds per bot. Bots know every rule, so t
 
 Poor timing is punished hard, so first-time players may lose to Suspicion more than intended. Tuning targets for real first-time players: 25-40% wins on the first attempt, 60% by the third. Check this in M2 before changing numbers. If Walkouts dominate, soften Suspicion first; if nights run out of time, raise Presence regeneration or Dread bases.
 
+**After combos and adaptation** (same method, 40 seeds): selective play still wins 40 of 40, median 5:10. Mostly random play 8 s apart wins 28. Hasty selective play wins 7, up from 3. Bots use few combos, so human tests must judge their strength.
+
 ## 14. Scope
 
-**Minimum viable game:** one night, one streamer, five rooms, seven abilities, three objectives, three outcomes, scripted chat, captions and comfort settings.
+**Minimum viable game:** one night, one streamer, five rooms, seven abilities, three objectives, three outcomes, three combos, Wren's adaptation, scripted chat, captions and comfort settings.
 
 **Later, only if playtests support it:** additional nights with altered rules, a second streamer, touch layout, localisation, voiced dialogue, gamepad, online leaderboards.
 

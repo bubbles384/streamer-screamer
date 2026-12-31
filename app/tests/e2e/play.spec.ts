@@ -41,6 +41,7 @@ async function playUntilScreamReady(page: Page): Promise<void> {
             if (ability === 'scream' || now.presence < rule.presence || now.cooldowns[ability as 'nudge'] > 0 || rule.tier > now.tier) continue;
             for (const room of Object.keys(ROOMS)) {
               const hops = roomDistance(now.wren.room, room);
+              if ((now.secured as string[]).includes(`${room}.${rule.target}`)) continue;
               if (rule.target === 'light' && !now.lights[room as 'studio']) continue;
               if (ability === 'apparition' && (hops > 0 || room === 'landing' || now.wren.movement || (room === 'studio' && now.wren.state !== 'STREAMING'))) continue;
               const perception = hops === 0 ? 1 : rule.noise * hearing[hops]!;
@@ -123,6 +124,18 @@ test('clicking a target clears the chosen ability, and right-click only cancels'
   await page.locator('canvas').click({ position: { x: 540, y: 190 } });
   await expect.poll(async () => (await state(page)).cooldowns.nudge).toBeGreaterThan(0);
   await expect(nudge).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('shows a ready combo and explains it', async ({ page }) => {
+  await startNight(page);
+  await page.keyboard.press('2');
+  await page.keyboard.press('2');
+  await expect(page.getByRole('button', { name: /Nudge.*COMBO READY/ })).toBeVisible({ timeout: 4000 });
+  await page.keyboard.press('1');
+  await page.keyboard.press('1');
+  await expect(page.getByTestId('meter-reason')).toContainText('COMBO Trick of the Light!');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('list', { name: 'Combos' })).toContainText('Lights Out');
 });
 
 test('explains why Suspicion rose', async ({ page }) => {
