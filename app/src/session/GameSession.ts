@@ -1,6 +1,7 @@
 import { TICK_MS } from '../data/balance';
 import { cloneGameState, createInitialState } from '../sim/createState';
-import { step } from '../sim/step';
+import { screamFailure, step } from '../sim/step';
+import { winRank } from '../sim/endings';
 import type { Command, GameState, SimEvent } from '../sim/types';
 
 type EventListener = (events: readonly SimEvent[], snapshot: GameState) => void;
@@ -56,6 +57,14 @@ export class GameSession {
 
   snapshot(): GameState {
     return cloneGameState(this.current);
+  }
+
+  screamFailure() {
+    return screamFailure(this.current);
+  }
+
+  winRank(): 'A' | 'B' | 'C' {
+    return winRank(this.current);
   }
 
   private publish(events: readonly SimEvent[]): void {

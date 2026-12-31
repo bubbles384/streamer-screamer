@@ -8,6 +8,8 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4173',
     trace: 'retain-on-failure',
     ...devices['Desktop Chrome'],
+    // Software rendering is about 20 times slower, so use the GPU on a Mac.
+    ...(process.platform === 'darwin' ? { channel: 'chromium', launchOptions: { args: ['--use-angle=metal', '--ignore-gpu-blocklist'] } } : {}),
   },
   webServer: {
     command: 'npm run dev -- --host 127.0.0.1 --port 4173 --bypass-lock',

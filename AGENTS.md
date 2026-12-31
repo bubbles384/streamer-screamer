@@ -4,7 +4,7 @@ A single-player browser horror game. The player is The Hush, haunting an AI-cont
 
 ## Current state
 
-Design documents are complete. M0 Foundation and M1 Simulation are complete under `app/`. Next: M2 Playable greybox in `docs/ROADMAP.md`. Update this section when a milestone finishes.
+Design documents are complete. M0 Foundation and M1 Simulation are complete under `app/`. The M2 Playable greybox is implemented; its five-player go/no-go playtest is pending in `docs/ROADMAP.md`.
 
 ## Read before working
 
