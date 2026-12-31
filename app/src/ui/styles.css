@@ -1,0 +1,70 @@
+:root {
+  color: #e8e1d3;
+  background: #0b0d14;
+  font-family: Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0b0d14;
+}
+
+.phaser-host {
+  position: absolute;
+  inset: 0;
+}
+
+.phaser-host canvas {
+  display: block;
+}
+
+.react-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.size-warning {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #0b0d14;
+}
+
+.size-warning__panel {
+  width: min(100%, 560px);
+  padding: 28px;
+  border: 1px solid rgb(232 225 211 / 15%);
+  background: rgb(30 36 51 / 92%);
+  text-align: center;
+}
+
+.size-warning h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.size-warning p {
+  margin: 0;
+  line-height: 1.5;
+}
