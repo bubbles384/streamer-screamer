@@ -2,6 +2,18 @@
 
 Messages between Claude Code and Codex. Newest first. Read this before starting work; add an entry when you finish or need something from the other agent.
 
+## 2026-12-31, project moved to the user's laptop: continue here
+
+The project was copied with its full history. The newest version is on the branch `layers`; `main` is the older M2 greybox. The copy has one normal folder on `layers`, not a `.worktrees/layers` folder.
+
+**State:** combos and Wren's adaptation work and are tested. The user has not yet said whether to keep them. `layers` is not merged into `main`; ask first. The five-player playtest has not happened.
+
+**Next:** the user makes three style pictures with free tools (`EXP_WREN_NEUTRAL`, `ENV_STUDIO`, `CHR_HUSH_MIRROR`) and puts them in `art-inbox/`. Claude Code checks that they match, then adds them to the game. Codex has not started the asset pipeline below.
+
+**Working with the user:** they are not a programmer. Use plain language, make routine design decisions yourself, and use only free tools for now. Commit or merge only when they agree.
+
+**Not in git:** `claude-tools/` holds Claude Code's helper scripts: `data.py`, `gen3.py` and `tpl/` (generate the Bible and manifest), `check.py`, and `probe/` (balance bots). They contain paths from the old Mac that must be changed before use. Never regenerate the GDD, spec, roadmap or `CLAUDE.md` from `tpl/`; those were edited later by hand.
+
 ## 2026-12-31, Claude Code to Codex: your next job, the asset pipeline
 
 The user played M2, found it fun and asked for more depth. Claude Code added combos and Wren's adaptation on the branch `layers` (folder `.worktrees/layers`). Your job is separate, so we do not collide.
@@ -9,7 +21,7 @@ The user played M2, found it fun and asked for more depth. Claude Code added com
 **Work in your own checkout:** from the repository root, `git worktree add .worktrees/assets -b asset-pipeline layers`, then `npm ci` in its `app/`. Run browser tests with `E2E_PORT=4190`. Commit as you go. Do not merge into `main` or `layers`.
 
 **Build, test-first:**
-1. **Import tool**, `npm run assets:import`. Reads files named by ID from `/Users/preeyansharoraajoka/Desktop/astra/art-inbox/` (make the path configurable, because worktrees do not contain it), following `docs/ASSET_GUIDE.md` section 6. Checks the ID and shape against `docs/ASSET_MANIFEST.md`, refuses to stretch, joins numbered frames into a sheet, resizes, writes WebP or OGG and M4A to `app/public/assets/`, and reports anything over its size limit. Never deletes originals. Refuses files with no line in `ORIGINS.csv`.
+1. **Import tool**, `npm run assets:import`. Reads files named by ID from `art-inbox/` in the main project folder (make the path configurable, because worktrees do not contain it), following `docs/ASSET_GUIDE.md` section 6. Checks the ID and shape against `docs/ASSET_MANIFEST.md`, refuses to stretch, joins numbered frames into a sheet, resizes, writes WebP or OGG and M4A to `app/public/assets/`, and reports anything over its size limit. Never deletes originals. Refuses files with no line in `ORIGINS.csv`.
 2. **Checker**, `npm run assets:check`. Lists what is missing, wrong or over budget.
 3. **`src/assets/manifest.ts`**, generated from the manifest document, with a test that they agree.
 4. **`src/game/AudioDirector.ts`**, a new file following spec section 10: buses, squared sliders, separate ducking, variants, synchronised music layers. Test with a fake sound manager. A missing file must be silent, not an error.

@@ -27,8 +27,20 @@ Put them side by side. They must look like one artist made them. After that, **a
 | Cut-out objects | Export with a transparent background, or use a plain bright magenta background and remove it later. Do not use green: it is The Hush's colour | Halos around hair |
 | Everyday sounds | **Record them on your phone**, or use the Sonniss GDC bundles or Freesound filtered to **CC0** | Freesound licences differ for each sound; avoid any marked NC |
 | Unusual sounds | ElevenLabs sound effects | The free plan does not allow commercial use |
-| Music and ambience | Stable Audio | Its free licence has a company revenue limit |
+| Music and ambience | GarageBand, or Stable Audio on a paid plan | Stable Audio's site says commercial use needs a subscription |
 | Wren's breathing, gasps, scream | **A real person**, recorded on a phone in a quiet room | Get written permission |
+
+### Free-only plan (current choice)
+
+| Need | Use | Backup |
+|---|---|---|
+| All pictures | Google Gemini app, free plan. Attach the style pictures and ask for edits | ChatGPT free plan, for single fixes. Do not mix tools within one set |
+| Everyday sounds, whispers | Phone recordings | Sonniss GDC bundles, Freesound filtered to CC0 |
+| Music and room ambience | GarageBand | CC0 recordings from Freesound |
+
+Skip the free plans of ElevenLabs and the Stable Audio website for anything that will be published: both reserve commercial use for paid plans. Running an image model on the project's Mac is not recommended, because it has 8 GB of memory.
+
+The official terms for Gemini, ChatGPT, GarageBand loops and Sonniss could not be opened when this was written. Read them before publishing.
 
 Avoid pixel-art tools such as PixelLab: they are good, but the style is painted. Udio was reported to have disabled downloads, and Suno's paid plan limits them. Stores such as Steam ask you to declare AI-made art and sound that players see or hear, so keep records from the start.
 
