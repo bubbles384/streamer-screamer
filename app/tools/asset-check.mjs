@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { appRoot, manifestDocument, parseManifest } from './asset-manifest.mjs';
+import { isReplaceable } from './placeholder-record.mjs';
 import { outputPaths, probeAudio } from './asset-media.mjs';
 
 export async function checkAssets(assets, root) {
@@ -38,6 +39,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const assets = parseManifest(readFileSync(manifestDocument, 'utf8'));
   const issues = await checkAssets(assets, resolve(appRoot, 'public/assets'));
   for (const item of issues) console.log(`${item.id}: ${item.problem}${item.detail ? ` (${item.detail})` : ''}`);
+  const placeholders = assets.filter((asset) => outputPaths(asset).every((path) => existsSync(resolve(appRoot, 'public/assets', path)) && isReplaceable(path)));
+  console.log(`${placeholders.length} still use placeholder art.`);
   console.log(`${issues.length} issue(s) across ${assets.length} file assets; code drawn VFX skipped.`);
   if (issues.length) process.exitCode = 1;
 }

@@ -106,7 +106,7 @@ type SimEvent =
 
 House draw order, back to front: rooms, light pools, wall and surface props, apparition, chair, Wren, desk, remaining props, darkness rectangles, presence and effects, target highlights, house frame, vignette, emotes.
 
-Feed draw order: `ENV_FEED_BG`, `CHR_HUSH_WEBCAM`, then `ENV_FEED_CHAIR` or the current expression, `CHR_HUSH_SCREAM`, static. The finale hides the feed background's lighting with a dark tint.
+Feed draw order: `ENV_FEED_BG`, then `ENV_FEED_CHAIR` or the current expression, `CHR_HUSH_WEBCAM`, `CHR_HUSH_SCREAM`, static. The apparition is above the portrait so that a portrait with its own background cannot hide it. The finale hides the feed background's lighting with a dark tint.
 
 - Dark room: Ink rectangle at 70% opacity with its light pool off. Wren stays visible.
 - Views interpolate Wren's position between ticks. Views hold no rules.
@@ -157,7 +157,7 @@ House clicks go through Phaser hit areas; everything else is DOM. Keyboard input
 - `src/assets/manifest.ts` lists key, path, size, frame count and type for each runtime asset. A test compares it with `docs/ASSET_MANIFEST.md` and the files on disk.
 - BootScene loads everything the night needs behind a progress bar. HTML-side SVGs and fonts load through CSS and `<img>`. `UI_FAVICON` and `UI_SHARE` are referenced only by `index.html`.
 - A failed image becomes a labelled placeholder rectangle in development. In production a failed required file shows a retry screen.
-- Until M3, all art is code-drawn shapes registered under the final keys, so replacing them needs no logic change.
+- Until final art arrives, placeholder pictures ship under the final IDs and sizes, drawn by `npm run assets:placeholders`. Importing real art replaces them with no code change.
 
 **AudioDirector** maps simulation events to sounds. Buses are Master, Music (MUS), Effects (SFX and AMB) and Voice (VOX). Final volume = asset level x (bus slider squared) x (master slider squared) x duck x comfort reduction. Ducking is a separate factor, so it never overwrites a player's slider. Music and ambience duck under Voice and drop to silence in the Scream wind-up. Repeated sounds rotate variants and vary pitch by up to one semitone.
 

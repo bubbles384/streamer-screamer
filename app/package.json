@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "assets:generate": "node tools/asset-manifest.mjs",
     "assets:import": "node tools/asset-import.mjs",
+    "assets:placeholders": "node tools/asset-placeholders.mjs",
     "assets:check": "node tools/asset-check.mjs"
   },
   "dependencies": {

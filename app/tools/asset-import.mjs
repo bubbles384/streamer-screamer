@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { appRoot, manifestDocument, parseManifest } from './asset-manifest.mjs';
+import { isReplaceable } from './placeholder-record.mjs';
 import { outputPaths, probeAudio, runFfmpeg } from './asset-media.mjs';
 
 export function parseOrigins(csv) {
@@ -157,7 +158,7 @@ async function main() {
       const plan = planImport(asset, files, origins);
       const paths = outputPaths(asset);
       const outputs = paths.map((path) => join(appRoot, 'public/assets', path));
-      if (!args.includes('--replace') && outputs.some(existsSync)) throw new Error('Output exists; use --replace to replace it');
+      if (!args.includes('--replace') && !paths.every((path) => isReplaceable(path))) throw new Error('Output exists; use --replace to replace it');
       const staged = paths.map((path) => join(temp, basename(path)));
       const notes = await convert(asset, plan, inbox, staged);
       outputs.forEach((output, index) => { mkdirSync(dirname(output), { recursive: true }); copyFileSync(staged[index], output); });

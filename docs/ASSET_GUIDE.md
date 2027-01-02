@@ -151,6 +151,8 @@ Play the three layers together before accepting them. If they clash, keep L1 and
 3. Put it in the `art-inbox` folder. The import tool resizes and converts it. It also removes silence from the start of single sounds and cuts them to length. Loops, such as music and room hum, must already be the exact length. You do not need to.
 4. Add one line to `art-inbox/ORIGINS.csv`: file name, tool or person, plan or licence, date, and the prompt or link.
 
+The game already has a placeholder for every room, object and face. Your file replaces its placeholder automatically, so you can swap them one at a time in any order.
+
 ## 7. Order of work
 
 | Step | Make | Then |

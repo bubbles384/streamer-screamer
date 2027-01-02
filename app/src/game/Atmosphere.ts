@@ -54,7 +54,7 @@ export class Atmosphere {
     this.torchRoom = scene.make.graphics({}, false);
     this.torch.setMask(this.torchRoom.createGeometryMask());
     this.vignette = scene.add.image(0, 0, 'VFX_VIGNETTE').setOrigin(0).setDisplaySize(1440, 900).setDepth(DEPTH.vignette);
-    this.feedStatic = scene.add.image(1450, 10, 'VFX_STATIC_0').setOrigin(0).setDisplaySize(460, 250).setDepth(DEPTH.feed);
+    this.feedStatic = scene.add.image(1440, 0, 'VFX_STATIC_0').setOrigin(0).setDisplaySize(480, 270).setDepth(DEPTH.feed);
     const start = ROOMS.studio;
     this.smoke.forEach((image) => image.setPosition(start.centerX, start.floorY - 150));
   }
@@ -76,7 +76,7 @@ export class Atmosphere {
       const targetX = room.centerX + Math.sin(age / 2600 + index * 2) * 26;
       const targetY = room.floorY - 165 + Math.sin(age / 1900 + index) * 12;
       image.setPosition(image.x + (targetX - image.x) * glide, image.y + (targetY - image.y) * glide);
-      image.setRotation((index ? -1 : 1) * age / 5200).setAlpha(0.3 + 0.25 * (state.presence / 100));
+      image.setRotation((index ? -1 : 1) * age / 5200).setAlpha(state.ending ? 0 : 0.6 + 0.35 * (state.presence / 100));
     });
 
     for (const mote of this.motes) {
@@ -98,6 +98,6 @@ export class Atmosphere {
     this.vignette.setAlpha(vignetteAlpha(state.dread));
     const sinceScare = state.lastPerceivedAbility === null ? Infinity : state.clockMs - state.lastPerceivedAtMs;
     const frame = reducedFlashing ? 0 : Math.floor(age / STATIC_FRAME_MS) % STATIC_FRAMES;
-    this.feedStatic.setTexture(`VFX_STATIC_${frame}`).setDisplaySize(460, 250).setAlpha(staticAlpha(state.dread, reducedFlashing ? Infinity : sinceScare));
+    this.feedStatic.setTexture(`VFX_STATIC_${frame}`).setDisplaySize(480, 270).setAlpha(staticAlpha(state.dread, reducedFlashing ? Infinity : sinceScare));
   }
 }

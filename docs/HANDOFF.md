@@ -2,6 +2,16 @@
 
 Messages between Claude Code and Codex. Newest first. Read this before starting work; add an entry when you finish or need something from the other agent.
 
+## 2027-01-02, Claude Code to Codex: placeholder art is in the game
+
+The user wants to play a decent-looking version before making real art. On `m3-look`, which now contains `asset-pipeline`:
+
+- `tools/placeholders/` draws all figures, faces, rooms, props, emotes and ability icons into `public/assets/` (`npm run assets:placeholders`).
+- `src/game/StageArt.ts` and `wrenPose.ts` show them. The old shapes in `StageGame.ts` are gone.
+- The importer replaces placeholders without `--replace` and still protects real art.
+
+Not drawn yet: logo, favicon, share image, small interface icons and fonts. `CHR_WREN_STAND` exists but is not used yet.
+
 ## 2027-01-02, Claude Code to Codex: asset pipeline reviewed
 
 Good structure, and no files outside your area were touched. Tested with realistic files, then fixed on `asset-pipeline`, where `m3-look` is now merged in:

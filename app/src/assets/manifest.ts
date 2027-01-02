@@ -10,8 +10,8 @@ export const ASSETS = {
     "width": 768,
     "height": 288,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_SIT_STARTLE": {
     "path": "chr/chr_wren_sit_startle.webp",
@@ -23,8 +23,8 @@ export const ASSETS = {
     "width": 768,
     "height": 288,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_STAND": {
     "path": "chr/chr_wren_stand.webp",
@@ -36,8 +36,8 @@ export const ASSETS = {
     "width": 768,
     "height": 288,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_IDLE": {
     "path": "chr/chr_wren_idle.webp",
@@ -49,8 +49,8 @@ export const ASSETS = {
     "width": 768,
     "height": 288,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_WALK": {
     "path": "chr/chr_wren_walk.webp",
@@ -62,8 +62,8 @@ export const ASSETS = {
     "width": 1536,
     "height": 288,
     "maxKB": 160,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_SNEAK": {
     "path": "chr/chr_wren_sneak.webp",
@@ -75,8 +75,8 @@ export const ASSETS = {
     "width": 1536,
     "height": 288,
     "maxKB": 160,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_RUN": {
     "path": "chr/chr_wren_run.webp",
@@ -88,8 +88,8 @@ export const ASSETS = {
     "width": 1536,
     "height": 288,
     "maxKB": 160,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_INSPECT": {
     "path": "chr/chr_wren_inspect.webp",
@@ -101,8 +101,8 @@ export const ASSETS = {
     "width": 768,
     "height": 288,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_STARTLE": {
     "path": "chr/chr_wren_startle.webp",
@@ -114,8 +114,8 @@ export const ASSETS = {
     "width": 768,
     "height": 288,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_SWITCH": {
     "path": "chr/chr_wren_switch.webp",
@@ -127,8 +127,8 @@ export const ASSETS = {
     "width": 768,
     "height": 288,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_WREN_SCREAM": {
     "path": "chr/chr_wren_scream.webp",
@@ -140,8 +140,8 @@ export const ASSETS = {
     "width": 1152,
     "height": 288,
     "maxKB": 120,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_NEUTRAL": {
     "path": "exp/exp_wren_neutral.webp",
@@ -153,8 +153,8 @@ export const ASSETS = {
     "width": 960,
     "height": 270,
     "maxKB": 90,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_ENGAGED": {
     "path": "exp/exp_wren_engaged.webp",
@@ -166,8 +166,8 @@ export const ASSETS = {
     "width": 960,
     "height": 270,
     "maxKB": 90,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_SCEPTICAL": {
     "path": "exp/exp_wren_sceptical.webp",
@@ -179,8 +179,8 @@ export const ASSETS = {
     "width": 960,
     "height": 270,
     "maxKB": 90,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_UNEASY": {
     "path": "exp/exp_wren_uneasy.webp",
@@ -192,8 +192,8 @@ export const ASSETS = {
     "width": 960,
     "height": 270,
     "maxKB": 90,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_STARTLED": {
     "path": "exp/exp_wren_startled.webp",
@@ -205,8 +205,8 @@ export const ASSETS = {
     "width": 960,
     "height": 270,
     "maxKB": 90,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_FRIGHTENED": {
     "path": "exp/exp_wren_frightened.webp",
@@ -218,8 +218,8 @@ export const ASSETS = {
     "width": 960,
     "height": 270,
     "maxKB": 90,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_TERRIFIED": {
     "path": "exp/exp_wren_terrified.webp",
@@ -231,8 +231,8 @@ export const ASSETS = {
     "width": 960,
     "height": 270,
     "maxKB": 90,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "EXP_WREN_SCREAM": {
     "path": "exp/exp_wren_scream.webp",
@@ -244,8 +244,8 @@ export const ASSETS = {
     "width": 1920,
     "height": 270,
     "maxKB": 180,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_HUSH_MIRROR": {
     "path": "chr/chr_hush_mirror.webp",
@@ -257,8 +257,8 @@ export const ASSETS = {
     "width": 140,
     "height": 180,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_HUSH_WINDOW": {
     "path": "chr/chr_hush_window.webp",
@@ -270,8 +270,8 @@ export const ASSETS = {
     "width": 200,
     "height": 180,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_HUSH_TV": {
     "path": "chr/chr_hush_tv.webp",
@@ -283,8 +283,8 @@ export const ASSETS = {
     "width": 240,
     "height": 150,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_HUSH_WEBCAM": {
     "path": "chr/chr_hush_webcam.webp",
@@ -296,8 +296,8 @@ export const ASSETS = {
     "width": 480,
     "height": 270,
     "maxKB": 50,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_HUSH_SCREAM": {
     "path": "chr/chr_hush_scream.webp",
@@ -309,8 +309,8 @@ export const ASSETS = {
     "width": 1920,
     "height": 270,
     "maxKB": 180,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "CHR_HUSH_STUDIO": {
     "path": "chr/chr_hush_studio.webp",
@@ -322,8 +322,8 @@ export const ASSETS = {
     "width": 256,
     "height": 400,
     "maxKB": 40,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_STUDIO": {
     "path": "env/env_studio.webp",
@@ -335,8 +335,8 @@ export const ASSETS = {
     "width": 640,
     "height": 450,
     "maxKB": 100,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_LANDING": {
     "path": "env/env_landing.webp",
@@ -348,8 +348,8 @@ export const ASSETS = {
     "width": 320,
     "height": 450,
     "maxKB": 50,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_BATHROOM": {
     "path": "env/env_bathroom.webp",
@@ -361,8 +361,8 @@ export const ASSETS = {
     "width": 480,
     "height": 450,
     "maxKB": 80,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_LIVING": {
     "path": "env/env_living.webp",
@@ -374,8 +374,8 @@ export const ASSETS = {
     "width": 800,
     "height": 450,
     "maxKB": 130,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_KITCHEN": {
     "path": "env/env_kitchen.webp",
@@ -387,8 +387,8 @@ export const ASSETS = {
     "width": 640,
     "height": 450,
     "maxKB": 100,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_HOUSE_FRAME": {
     "path": "env/env_house_frame.webp",
@@ -400,8 +400,8 @@ export const ASSETS = {
     "width": 1440,
     "height": 900,
     "maxKB": 450,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_FEED_BG": {
     "path": "env/env_feed_bg.webp",
@@ -413,8 +413,8 @@ export const ASSETS = {
     "width": 480,
     "height": 270,
     "maxKB": 50,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_FEED_CHAIR": {
     "path": "env/env_feed_chair.webp",
@@ -426,8 +426,8 @@ export const ASSETS = {
     "width": 480,
     "height": 270,
     "maxKB": 50,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "ENV_MENU": {
     "path": "env/env_menu.webp",
@@ -439,8 +439,8 @@ export const ASSETS = {
     "width": 1920,
     "height": 1080,
     "maxKB": 710,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_STUDIO_LIGHT": {
     "path": "obj/obj_studio_light.webp",
@@ -452,8 +452,8 @@ export const ASSETS = {
     "width": 240,
     "height": 100,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_STUDIO_NUDGE": {
     "path": "obj/obj_studio_nudge.webp",
@@ -465,8 +465,8 @@ export const ASSETS = {
     "width": 64,
     "height": 80,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_STUDIO_KNOCK": {
     "path": "obj/obj_studio_knock.webp",
@@ -478,8 +478,8 @@ export const ASSETS = {
     "width": 140,
     "height": 280,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_STUDIO_SURFACE": {
     "path": "obj/obj_studio_surface.webp",
@@ -491,8 +491,8 @@ export const ASSETS = {
     "width": 40,
     "height": 40,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_LANDING_LIGHT": {
     "path": "obj/obj_landing_light.webp",
@@ -504,8 +504,8 @@ export const ASSETS = {
     "width": 160,
     "height": 100,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_LANDING_NUDGE": {
     "path": "obj/obj_landing_nudge.webp",
@@ -517,8 +517,8 @@ export const ASSETS = {
     "width": 96,
     "height": 120,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_LANDING_KNOCK": {
     "path": "obj/obj_landing_knock.webp",
@@ -530,8 +530,8 @@ export const ASSETS = {
     "width": 120,
     "height": 50,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_BATHROOM_LIGHT": {
     "path": "obj/obj_bathroom_light.webp",
@@ -543,8 +543,8 @@ export const ASSETS = {
     "width": 320,
     "height": 40,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_BATHROOM_NUDGE": {
     "path": "obj/obj_bathroom_nudge.webp",
@@ -556,8 +556,8 @@ export const ASSETS = {
     "width": 48,
     "height": 80,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_BATHROOM_KNOCK": {
     "path": "obj/obj_bathroom_knock.webp",
@@ -569,8 +569,8 @@ export const ASSETS = {
     "width": 80,
     "height": 160,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_BATHROOM_SURFACE": {
     "path": "obj/obj_bathroom_surface.webp",
@@ -582,8 +582,8 @@ export const ASSETS = {
     "width": 140,
     "height": 180,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_LIVING_LIGHT": {
     "path": "obj/obj_living_light.webp",
@@ -595,8 +595,8 @@ export const ASSETS = {
     "width": 200,
     "height": 260,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_LIVING_NUDGE": {
     "path": "obj/obj_living_nudge.webp",
@@ -608,8 +608,8 @@ export const ASSETS = {
     "width": 160,
     "height": 180,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_LIVING_KNOCK": {
     "path": "obj/obj_living_knock.webp",
@@ -621,8 +621,8 @@ export const ASSETS = {
     "width": 120,
     "height": 280,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_LIVING_SURFACE": {
     "path": "obj/obj_living_surface.webp",
@@ -634,8 +634,8 @@ export const ASSETS = {
     "width": 240,
     "height": 150,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_KITCHEN_LIGHT": {
     "path": "obj/obj_kitchen_light.webp",
@@ -647,8 +647,8 @@ export const ASSETS = {
     "width": 240,
     "height": 120,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_KITCHEN_NUDGE": {
     "path": "obj/obj_kitchen_nudge.webp",
@@ -660,8 +660,8 @@ export const ASSETS = {
     "width": 48,
     "height": 48,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_KITCHEN_KNOCK": {
     "path": "obj/obj_kitchen_knock.webp",
@@ -673,8 +673,8 @@ export const ASSETS = {
     "width": 160,
     "height": 120,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_KITCHEN_SURFACE": {
     "path": "obj/obj_kitchen_surface.webp",
@@ -686,8 +686,8 @@ export const ASSETS = {
     "width": 200,
     "height": 180,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_STUDIO_DESK": {
     "path": "obj/obj_studio_desk.webp",
@@ -699,8 +699,8 @@ export const ASSETS = {
     "width": 260,
     "height": 160,
     "maxKB": 20,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "OBJ_STUDIO_CHAIR": {
     "path": "obj/obj_studio_chair.webp",
@@ -712,8 +712,8 @@ export const ASSETS = {
     "width": 120,
     "height": 180,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_EMOTE_CURIOUS": {
     "path": "ui/ui_emote_curious.webp",
@@ -725,8 +725,8 @@ export const ASSETS = {
     "width": 48,
     "height": 48,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_EMOTE_FEAR": {
     "path": "ui/ui_emote_fear.webp",
@@ -738,8 +738,8 @@ export const ASSETS = {
     "width": 48,
     "height": 48,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_EMOTE_SUSPICIOUS": {
     "path": "ui/ui_emote_suspicious.webp",
@@ -751,8 +751,8 @@ export const ASSETS = {
     "width": 48,
     "height": 48,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ABILITY_NUDGE": {
     "path": "ui/ui_ability_nudge.svg",
@@ -764,8 +764,8 @@ export const ASSETS = {
     "width": 64,
     "height": 64,
     "maxKB": 6,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ABILITY_FLICKER": {
     "path": "ui/ui_ability_flicker.svg",
@@ -777,8 +777,8 @@ export const ASSETS = {
     "width": 64,
     "height": 64,
     "maxKB": 6,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ABILITY_KNOCK": {
     "path": "ui/ui_ability_knock.svg",
@@ -790,8 +790,8 @@ export const ASSETS = {
     "width": 64,
     "height": 64,
     "maxKB": 6,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ABILITY_WHISPER": {
     "path": "ui/ui_ability_whisper.svg",
@@ -803,8 +803,8 @@ export const ASSETS = {
     "width": 64,
     "height": 64,
     "maxKB": 6,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ABILITY_BLACKOUT": {
     "path": "ui/ui_ability_blackout.svg",
@@ -816,8 +816,8 @@ export const ASSETS = {
     "width": 64,
     "height": 64,
     "maxKB": 6,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ABILITY_APPARITION": {
     "path": "ui/ui_ability_apparition.svg",
@@ -829,8 +829,8 @@ export const ASSETS = {
     "width": 64,
     "height": 64,
     "maxKB": 6,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ABILITY_SCREAM": {
     "path": "ui/ui_ability_scream.svg",
@@ -842,8 +842,8 @@ export const ASSETS = {
     "width": 64,
     "height": 64,
     "maxKB": 6,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "UI_ICON_VIEWERS": {
     "path": "ui/ui_icon_viewers.svg",
@@ -946,8 +946,8 @@ export const ASSETS = {
     "width": 128,
     "height": 80,
     "maxKB": 10,
-    "status": "todo",
-    "origin": ""
+    "status": "placeholder",
+    "origin": "Claude Code, drawn in code; temporary"
   },
   "MUS_MENU": {
     "path": "mus/mus_menu",

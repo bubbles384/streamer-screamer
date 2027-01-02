@@ -341,7 +341,7 @@ export function App({ gameFactory }: { gameFactory: StageGameFactory }) {
               const combo = !locked && cooldown === 0 && snapshot.presence >= rule.presence && session.readyCombo(ability) !== null;
               const waiting = !locked && (cooldown > 0 || snapshot.presence < rule.presence);
               return <button key={ability} className={`ability-button ${selected === ability ? 'is-selected' : ''} ${locked ? 'is-locked' : ''} ${waiting ? 'is-waiting' : ''} ${combo ? 'is-combo' : ''}`} onClick={() => chooseAbility(ability)} aria-pressed={selected === ability}>
-                <kbd>{index + 1}</kbd><strong>{ability[0]!.toUpperCase()}{ability.slice(1)}</strong><small>{combo ? 'COMBO READY' : detail}</small>
+                <img src={`${import.meta.env.BASE_URL}assets/ui/ui_ability_${ability}.svg`} alt="" width="44" height="44" /><kbd>{index + 1}</kbd><strong>{ability[0]!.toUpperCase()}{ability.slice(1)}</strong><small>{combo ? 'COMBO READY' : detail}</small>
               </button>;
             })}</div>
           </section>
