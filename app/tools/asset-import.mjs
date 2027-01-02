@@ -63,7 +63,7 @@ export function planImport(asset, files, origins) {
   return { files: ordered, mode: numbered.length ? 'frames' : 'single' };
 }
 
-async function convert(asset, plan, inbox, stage) {
+export async function convert(asset, plan, inbox, stage) {
   const inputs = plan.files.map((file) => join(inbox, file));
   if (asset.kind === 'image' && ['WebP', 'PNG'].includes(asset.format)) {
     const pieces = [];

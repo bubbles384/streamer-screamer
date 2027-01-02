@@ -35,4 +35,24 @@ describe('AudioDirector', () => {
     expect(sounds).toHaveLength(1);
     expect(sounds[0]!.destroyed).toBe(true);
   });
+
+  it('fades layers, silences the windup and plays the finale once', () => {
+    const { manager, sounds } = fakeAudio();
+    const director = new AudioDirector(manager, () => true);
+    director.startNight();
+    director.update(2, 'kitchen', 'windup', 600);
+    expect(sounds.find((sound) => sound.key === 'MUS_NIGHT_L1')?.volume).toBe(0);
+    director.update(3, 'kitchen', 'scream', 600);
+    director.update(3, 'kitchen', 'scream', 600);
+    expect(sounds.filter((sound) => sound.key === 'SFX_SCREAM_HUSH')).toHaveLength(1);
+    expect(sounds.find((sound) => sound.key === 'AMB_KITCHEN')?.volume).toBe(1);
+    expect(sounds.find((sound) => sound.key === 'MUS_NIGHT_L2')?.volume).toBe(1);
+  });
+
+  it('uses an available variant when the first file is missing', () => {
+    const { manager, sounds } = fakeAudio();
+    const director = new AudioDirector(manager, (key) => key === 'SFX_WHISPER_2');
+    director.handle({ type: 'abilityUsed', ability: 'whisper', room: 'studio' });
+    expect(sounds.map((sound) => sound.key)).toEqual(['SFX_WHISPER_2']);
+  });
 });

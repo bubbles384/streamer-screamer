@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import sharp from 'sharp';
 // @ts-expect-error The command line tools are native Node modules.
 import { generatedFile, parseManifest, renderManifest } from '../../tools/asset-manifest.mjs';
 // @ts-expect-error The command line tools are native Node modules.
-import { parseOrigins, planImport } from '../../tools/asset-import.mjs';
+import { convert, parseOrigins, planImport } from '../../tools/asset-import.mjs';
 // @ts-expect-error The command line tools are native Node modules.
 import { checkAssets } from '../../tools/asset-check.mjs';
 
@@ -42,5 +43,18 @@ describe('asset pipeline', () => {
     expect(() => assertAspect(640, 400, 640, 450)).toThrow(/stretch|aspect/i);
     const issues = await checkAssets([asset], '/path/that/does/not/exist');
     expect(issues).toEqual([expect.objectContaining({ id: 'ENV_STUDIO', problem: 'missing' })]);
+  });
+
+  it('joins synthetic frame fixtures and checks the resulting file', async () => {
+    const dir = mkdtempSync(join(process.cwd(), '.asset-test-'));
+    try {
+      for (const [index, color] of ['red', 'blue'].entries()) {
+        await sharp({ create: { width: 2, height: 2, channels: 4, background: color } }).png().toFile(join(dir, `TEST_${index + 1}.png`));
+      }
+      const asset = { id: 'TEST', kind: 'image', format: 'WebP', path: 'sheet.webp', frameWidth: 2, frameHeight: 2, frames: 2, width: 4, height: 2, maxKB: 100 };
+      await convert(asset, { mode: 'frames', files: ['TEST_1.png', 'TEST_2.png'] }, dir, [join(dir, 'sheet.webp')]);
+      expect(await checkAssets([asset], dir)).toEqual([]);
+      expect(await sharp(join(dir, 'sheet.webp')).metadata()).toMatchObject({ width: 4, height: 2, format: 'webp' });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });

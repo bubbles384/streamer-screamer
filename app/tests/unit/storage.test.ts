@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SAVE, loadSave, saveProgress } from '../../src/session/storage';
+import { DEFAULT_SAVE, loadSave, recordResult, saveProgress } from '../../src/session/storage';
 
 describe('saved settings and records', () => {
   it('falls back for blocked or malformed storage and validates values', () => {
@@ -18,5 +18,12 @@ describe('saved settings and records', () => {
     saveProgress(save, storage);
     expect(values.has('streamer-screamer:v1')).toBe(true);
     expect(loadSave(storage)).toEqual(save);
+  });
+
+  it('keeps the best rank, fastest win and highest viewer count independently', () => {
+    const first = recordResult(DEFAULT_SAVE, 'clipped', 'B', 350000, 1000);
+    const second = recordResult(first, 'clipped', 'A', 370000, 900);
+    const loss = recordResult(second, 'walkout', null, 100000, 1500);
+    expect(loss.best).toEqual({ rank: 'A', winMs: 350000, peakViewers: 1500 });
   });
 });
