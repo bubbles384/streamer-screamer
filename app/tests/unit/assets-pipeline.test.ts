@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+// @ts-expect-error The command line tools are native Node modules.
+import { parseManifest, renderManifest } from '../../tools/asset-manifest.mjs';
+// @ts-expect-error The command line tools are native Node modules.
+import { parseOrigins, planImport } from '../../tools/asset-import.mjs';
+// @ts-expect-error The command line tools are native Node modules.
+import { checkAssets } from '../../tools/asset-check.mjs';
+
+const document = readFileSync(resolve('../docs/ASSET_MANIFEST.md'), 'utf8');
+
+describe('asset pipeline', () => {
+  it('reads file specifications and skips code drawn VFX', () => {
+    const assets = parseManifest(document);
+    expect(assets.find((asset: { id: string }) => asset.id === 'EXP_WREN_NEUTRAL')).toMatchObject({
+      path: 'exp/exp_wren_neutral.webp', frameWidth: 480, frameHeight: 270, frames: 2, width: 960, height: 270, maxKB: 90,
+    });
+    expect(assets.find((asset: { id: string }) => asset.id === 'MUS_NIGHT_L1')).toMatchObject({
+      path: 'mus/mus_night_l1', kind: 'audio', lengthMs: 48000, channels: 2, loop: true,
+    });
+    expect(assets.some((asset: { id: string }) => asset.id.startsWith('VFX_'))).toBe(false);
+    expect(renderManifest(assets)).toContain('EXP_WREN_NEUTRAL');
+  });
+
+  it('reads quoted origins and requires an origin and complete unmixed frames', () => {
+    const origins = parseOrigins('file,made_with_or_by,plan_or_licence,date,prompt_or_link\nEXP_WREN_NEUTRAL_1.png,Artist,CC0,2027-01-02,"portrait, quiet"\nEXP_WREN_NEUTRAL_2.png,Artist,CC0,2027-01-02,portrait\n');
+    const asset = parseManifest(document).find((entry: { id: string }) => entry.id === 'EXP_WREN_NEUTRAL');
+    expect(origins.get('EXP_WREN_NEUTRAL_1.png').prompt_or_link).toBe('portrait, quiet');
+    expect(planImport(asset, ['EXP_WREN_NEUTRAL_2.png', 'EXP_WREN_NEUTRAL_1.png'], origins).files).toEqual(['EXP_WREN_NEUTRAL_1.png', 'EXP_WREN_NEUTRAL_2.png']);
+    expect(() => planImport(asset, ['EXP_WREN_NEUTRAL_1.png'], origins)).toThrow(/frame/i);
+    expect(() => planImport(asset, ['EXP_WREN_NEUTRAL.png'], origins)).toThrow(/origin/i);
+    expect(() => planImport(asset, ['EXP_WREN_NEUTRAL.png', 'EXP_WREN_NEUTRAL_1.png'], origins)).toThrow();
+  });
+
+  it('rejects stretching and reports absent files', async () => {
+    const asset = parseManifest(document).find((entry: { id: string }) => entry.id === 'ENV_STUDIO');
+    // @ts-expect-error The command line tools are native Node modules.
+    const { assertAspect } = await import('../../tools/asset-import.mjs');
+    expect(() => assertAspect(640, 450, 640, 450)).not.toThrow();
+    expect(() => assertAspect(640, 400, 640, 450)).toThrow(/stretch|aspect/i);
+    const issues = await checkAssets([asset], '/path/that/does/not/exist');
+    expect(issues).toEqual([expect.objectContaining({ id: 'ENV_STUDIO', problem: 'missing' })]);
+  });
+});
