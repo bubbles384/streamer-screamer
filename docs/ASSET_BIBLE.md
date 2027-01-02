@@ -138,6 +138,8 @@ Dimensions are per frame. "Purpose" is how the game uses the asset.
 
 ### Visual effects
 
+Every ST-FX effect except `VFX_SECURED` is drawn in code, in `app/src/game/proceduralTextures.ts` and `StageGame.ts`, and needs no artwork. Wisps and rings are drawn as lines. The sizes below apply if a painted file replaces one later.
+
 | ID | Dimensions | Frames | Format | Description | Style | Purpose |
 |---|---|---|---|---|---|---|
 | `VFX_LIGHT_POOL` | 512x512 | 1 | WebP | Soft warm radial glow | ST-FX | Additive glow under each lit lamp, tinted per room |

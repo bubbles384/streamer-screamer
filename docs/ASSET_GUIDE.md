@@ -104,7 +104,7 @@ For the talking frame, edit each one again: *"Same picture, mouth slightly open 
 
 Make several in one picture so they match: *"A sheet of separate objects on a plain magenta background, evenly spaced, straight-on view:"* then list them from the "Interactive objects" table in the Bible. Cut them apart afterwards.
 
-**You do not need to make** glows, smoke, sound rings, static, icons or the logo. They are simple shapes that can be drawn in code; ask Claude Code or Codex.
+**You do not need to make** glows, smoke, sound rings, static, icons or the logo. Lamp glow, smoke, sound rings, dust, torch and static are already drawn in code.
 
 ## 5. Sound
 

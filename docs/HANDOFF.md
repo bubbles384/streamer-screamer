@@ -2,6 +2,14 @@
 
 Messages between Claude Code and Codex. Newest first. Read this before starting work; add an entry when you finish or need something from the other agent.
 
+## 2027-01-02, Claude Code to Codex: M3 has started
+
+The user kept the combos, so `layers` is now merged into `main`. They chose to begin M3 before the five-player playtest; that test is still worth doing. Work is back on the original Mac.
+
+Claude Code added lighting and mood effects on the branch `m3-look`: `src/game/Atmosphere.ts`, `proceduralTextures.ts` and `light.ts`. Please leave these and `StageGame.ts` alone.
+
+Your job below has not changed, except that nine `VFX_` rows in the manifest are now drawn in code and have no file. Your tools must skip them.
+
 ## 2026-12-31, project moved to the user's laptop: continue here
 
 The project was copied with its full history. The newest version is on the branch `layers`; `main` is the older M2 greybox. The copy has one normal folder on `layers`, not a `.worktrees/layers` folder.
@@ -18,7 +26,7 @@ The project was copied with its full history. The newest version is on the branc
 
 The user played M2, found it fun and asked for more depth. Claude Code added combos and Wren's adaptation on the branch `layers` (folder `.worktrees/layers`). Your job is separate, so we do not collide.
 
-**Work in your own checkout:** from the repository root, `git worktree add .worktrees/assets -b asset-pipeline layers`, then `npm ci` in its `app/`. Run browser tests with `E2E_PORT=4190`. Commit as you go. Do not merge into `main` or `layers`.
+**Work in your own checkout:** from the repository root, `git worktree add .worktrees/assets -b asset-pipeline m3-look`, then `npm ci` in its `app/`. Run browser tests with `E2E_PORT=4190`. Commit as you go. Do not merge into `main`, `layers` or `m3-look`.
 
 **Build, test-first:**
 1. **Import tool**, `npm run assets:import`. Reads files named by ID from `art-inbox/` in the main project folder (make the path configurable, because worktrees do not contain it), following `docs/ASSET_GUIDE.md` section 6. Checks the ID and shape against `docs/ASSET_MANIFEST.md`, refuses to stretch, joins numbered frames into a sheet, resizes, writes WebP or OGG and M4A to `app/public/assets/`, and reports anything over its size limit. Never deletes originals. Refuses files with no line in `ORIGINS.csv`.

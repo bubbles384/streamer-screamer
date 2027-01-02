@@ -11,6 +11,7 @@ Version 1.0, 2026-12-31. The production checklist for every shipped file. Descri
 - **Batch:** A characters and rooms; B props, effects and interface; C audio; D release. A-C are roadmap milestone M3, D is M5. Every listed asset is required for release.
 - **Status:** `todo`, `placeholder`, `review`, `final`.
 - **Origin:** creator, tool or library plus licence. An asset cannot be `final` while this is blank.
+- **Drawn in code:** rows whose origin says "no file" ship no file, and importers and checkers must skip them.
 - **Max KB** is a ceiling. For audio it applies to each format; the browser downloads only one.
 
 ## Totals
@@ -81,14 +82,14 @@ Version 1.0, 2026-12-31. The production checklist for every shipped file. Descri
 | `OBJ_KITCHEN_SURFACE` | `obj/obj_kitchen_surface.webp` | 200x180 | 1 | 200x180 | WebP | Anchor kitchen.surface; Apparition | 20 | B | todo |  |
 | `OBJ_STUDIO_DESK` | `obj/obj_studio_desk.webp` | 260x160 | 1 | 260x160 | WebP | Foreground occluder; Wren sits behind it | 20 | B | todo |  |
 | `OBJ_STUDIO_CHAIR` | `obj/obj_studio_chair.webp` | 120x180 | 1 | 120x180 | WebP | Drawn behind Wren; visible when she leaves | 10 | B | todo |  |
-| `VFX_LIGHT_POOL` | `vfx/vfx_light_pool.webp` | 512x512 | 1 | 512x512 | WebP | Additive glow under each lit lamp, tinted per room | 90 | B | todo |  |
-| `VFX_MONITOR_GLOW` | `vfx/vfx_monitor_glow.webp` | 512x512 | 1 | 512x512 | WebP | Additive glow from the desk | 90 | B | todo |  |
-| `VFX_PRESENCE` | `vfx/vfx_presence.webp` | 256x256 | 1 | 256x256 | WebP | Marks the room The Hush occupies; rotates slowly in code | 30 | B | todo |  |
-| `VFX_WISP` | `vfx/vfx_wisp.webp` | 128x128 | 6 | 768x128 | WebP | Whisper, 12 fps once | 40 | B | todo |  |
-| `VFX_RING` | `vfx/vfx_ring.webp` | 128x128 | 5 | 640x128 | WebP | Knock and Nudge noise cue, 15 fps once | 30 | B | todo |  |
-| `VFX_MOTE` | `vfx/vfx_mote.webp` | 16x16 | 1 | 16x16 | WebP | Ambient particles | 10 | B | todo |  |
-| `VFX_STATIC` | `vfx/vfx_static.webp` | 480x270 | 4 | 1920x270 | WebP | Feed distortion, 8 fps; one still frame in reduced-flash mode | 180 | B | todo |  |
-| `VFX_VIGNETTE` | `vfx/vfx_vignette.webp` | 960x540 | 1 | 960x540 | WebP | Dread vignette, scaled to the canvas; alpha follows Dread | 180 | B | todo |  |
+| `VFX_LIGHT_POOL` | `vfx/vfx_light_pool.webp` | 512x512 | 1 | 512x512 | WebP | Additive glow under each lit lamp, tinted per room | 90 | B | review | Drawn in code by Claude Code; no file |
+| `VFX_MONITOR_GLOW` | `vfx/vfx_monitor_glow.webp` | 512x512 | 1 | 512x512 | WebP | Additive glow from the desk | 90 | B | review | Drawn in code by Claude Code; no file |
+| `VFX_PRESENCE` | `vfx/vfx_presence.webp` | 256x256 | 1 | 256x256 | WebP | Marks the room The Hush occupies; rotates slowly in code | 30 | B | review | Drawn in code by Claude Code; no file |
+| `VFX_WISP` | `vfx/vfx_wisp.webp` | 128x128 | 6 | 768x128 | WebP | Whisper, 12 fps once | 40 | B | review | Drawn in code by Claude Code; no file |
+| `VFX_RING` | `vfx/vfx_ring.webp` | 128x128 | 5 | 640x128 | WebP | Knock and Nudge noise cue, 15 fps once | 30 | B | review | Drawn in code by Claude Code; no file |
+| `VFX_MOTE` | `vfx/vfx_mote.webp` | 16x16 | 1 | 16x16 | WebP | Ambient particles | 10 | B | review | Drawn in code by Claude Code; no file |
+| `VFX_STATIC` | `vfx/vfx_static.webp` | 480x270 | 4 | 1920x270 | WebP | Feed distortion, 8 fps; one still frame in reduced-flash mode | 180 | B | review | Drawn in code by Claude Code; no file |
+| `VFX_VIGNETTE` | `vfx/vfx_vignette.webp` | 960x540 | 1 | 960x540 | WebP | Dread vignette, scaled to the canvas; alpha follows Dread | 180 | B | review | Drawn in code by Claude Code; no file |
 | `UI_EMOTE_CURIOUS` | `ui/ui_emote_curious.webp` | 48x48 | 1 | 48x48 | WebP | Investigation starts; shown over Wren in Phaser | 10 | B | todo |  |
 | `UI_EMOTE_FEAR` | `ui/ui_emote_fear.webp` | 48x48 | 1 | 48x48 | WebP | Startle; shown over Wren in Phaser | 10 | B | todo |  |
 | `UI_EMOTE_SUSPICIOUS` | `ui/ui_emote_suspicious.webp` | 48x48 | 1 | 48x48 | WebP | Suspicion passes 50 or 75; shown over Wren in Phaser | 10 | B | todo |  |
@@ -107,7 +108,7 @@ Version 1.0, 2026-12-31. The production checklist for every shipped file. Descri
 | `UI_FAVICON` | `ui/ui_favicon.svg` | 64x64 | 1 | 64x64 | SVG | Browser tab | 6 | B | todo |  |
 | `UI_SHARE` | `ui/ui_share.png` | 1200x630 | 1 | 1200x630 | PNG | Link preview image | 900 | D | todo |  |
 | `VFX_SECURED` | `vfx/vfx_secured.webp` | 128x80 | 1 | 128x80 | WebP | Drawn over an anchor Wren has blocked | 10 | B | todo |  |
-| `VFX_TORCH` | `vfx/vfx_torch.webp` | 320x240 | 1 | 320x240 | WebP | Additive beam from Wren once she carries the torch; mirrored in code | 30 | B | todo |  |
+| `VFX_TORCH` | `vfx/vfx_torch.webp` | 320x240 | 1 | 320x240 | WebP | Additive beam from Wren once she carries the torch; mirrored in code | 30 | B | review | Drawn in code by Claude Code; no file |
 
 ## Audio files
 
