@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 // @ts-expect-error The command line tools are native Node modules.
-import { parseManifest, renderManifest } from '../../tools/asset-manifest.mjs';
+import { generatedFile, parseManifest, renderManifest } from '../../tools/asset-manifest.mjs';
 // @ts-expect-error The command line tools are native Node modules.
 import { parseOrigins, planImport } from '../../tools/asset-import.mjs';
 // @ts-expect-error The command line tools are native Node modules.
@@ -21,6 +21,7 @@ describe('asset pipeline', () => {
     });
     expect(assets.some((asset: { id: string }) => asset.id.startsWith('VFX_'))).toBe(false);
     expect(renderManifest(assets)).toContain('EXP_WREN_NEUTRAL');
+    expect(readFileSync(generatedFile, 'utf8')).toBe(renderManifest(assets));
   });
 
   it('reads quoted origins and requires an origin and complete unmixed frames', () => {
