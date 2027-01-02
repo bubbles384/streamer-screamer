@@ -22,6 +22,10 @@ export async function checkAssets(assets, root) {
           if (readFileSync(file).subarray(0, 4).toString() !== 'wOF2') issue('wrong font format', path);
         } else {
           const info = probeAudio(file);
+          const validFormat = path.endsWith('.ogg')
+            ? info.format.split(',').includes('ogg') && info.codec === 'vorbis'
+            : info.format.split(',').some((format) => ['m4a', 'mp4', 'mov'].includes(format)) && info.codec === 'aac';
+          if (!validFormat) issue('wrong audio format', path);
           if (info.channels !== asset.channels || info.lengthMs > asset.lengthMs + 100 || (asset.loop && Math.abs(info.lengthMs - asset.lengthMs) > 100)) issue('wrong audio shape', path);
         }
       } catch (error) { issue('unreadable', `${path}: ${error.message}`); }

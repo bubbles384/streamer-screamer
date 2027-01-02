@@ -8,6 +8,8 @@ import { generatedFile, parseManifest, renderManifest } from '../../tools/asset-
 import { convert, parseOrigins, planImport } from '../../tools/asset-import.mjs';
 // @ts-expect-error The command line tools are native Node modules.
 import { checkAssets } from '../../tools/asset-check.mjs';
+// @ts-expect-error The command line tools are native Node modules.
+import { parseAudioInfo } from '../../tools/asset-media.mjs';
 
 const document = readFileSync(resolve('../docs/ASSET_MANIFEST.md'), 'utf8');
 
@@ -56,5 +58,10 @@ describe('asset pipeline', () => {
       expect(await checkAssets([asset], dir)).toEqual([]);
       expect(await sharp(join(dir, 'sheet.webp')).metadata()).toMatchObject({ width: 4, height: 2, format: 'webp' });
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('reads audio container, codec, duration and channels from probe output', () => {
+    const info = parseAudioInfo('Input #0, ogg, from file:\n  Duration: 00:00:01.50, start: 0\n  Stream #0:0: Audio: vorbis, 48000 Hz, stereo, fltp');
+    expect(info).toMatchObject({ format: 'ogg', codec: 'vorbis', lengthMs: 1500, channels: 2 });
   });
 });

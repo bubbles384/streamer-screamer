@@ -1,6 +1,6 @@
 import type { AssetId } from '../assets/manifest';
 import type { Settings } from '../session/storage';
-import type { RoomId, SimEvent } from '../sim/types';
+import type { RoomId, SimEvent, StreamerState } from '../sim/types';
 
 type Bus = 'music' | 'effects' | 'voice';
 type AudioId = Extract<AssetId, `MUS_${string}` | `AMB_${string}` | `SFX_${string}` | `VOX_${string}`>;
@@ -48,6 +48,7 @@ export class AudioDirector {
   private variation = 0;
   private ending: EndingPhase = null;
   private night = false;
+  private streamerState: StreamerState = 'STREAMING';
 
   constructor(private readonly manager: SoundManager, private readonly available: (key: AudioId) => boolean) {}
 
@@ -65,6 +66,7 @@ export class AudioDirector {
     this.stop();
     this.night = true;
     this.ending = null;
+    this.streamerState = 'STREAMING';
     const loops: AudioId[] = [...MUSIC, ...Object.values(AMBIENCE), 'SFX_TYPING', 'VOX_WREN_BREATH_CALM', 'VOX_WREN_BREATH_FEAR'];
     // Create every layer first, then start them in the same event loop turn.
     for (const key of loops) {
@@ -99,7 +101,9 @@ export class AudioDirector {
       const targets = new Map<AudioId, number>([
         ['MUS_NIGHT_L1', 1], ['MUS_NIGHT_L2', tier >= 1 ? 1 : 0], ['MUS_NIGHT_L3', tier >= 2 ? 1 : 0],
         ...Object.entries(AMBIENCE).map(([id, key]) => [key, id === room ? 1 : 0] as [AudioId, number]),
-        ['SFX_TYPING', 1], ['VOX_WREN_BREATH_CALM', tier === 1 ? 1 : 0], ['VOX_WREN_BREATH_FEAR', tier >= 2 ? 1 : 0],
+        ['SFX_TYPING', this.streamerState === 'STREAMING' ? 1 : 0],
+        ['VOX_WREN_BREATH_CALM', this.streamerState === 'STREAMING' && tier === 1 ? 1 : 0],
+        ['VOX_WREN_BREATH_FEAR', this.streamerState === 'STREAMING' && tier >= 2 ? 1 : 0],
       ]);
       for (const [key, target] of targets) this.gains.set(key, approach(this.gains.get(key) ?? 0, target, Math.max(0, deltaMs) / FADE_MS));
     }
@@ -153,7 +157,10 @@ export class AudioDirector {
     else if (event.type === 'tierReached') this.play('SFX_UI_UNLOCK');
     else if (event.type === 'objectiveComplete') this.play('SFX_UI_OBJECTIVE');
     else if (event.type === 'chatMessage') this.play('SFX_UI_CHAT', 0.5);
-    else if (event.type === 'streamerState' && event.to === 'REACTING') this.playVariant(['VOX_WREN_GASP_1', 'VOX_WREN_GASP_2']);
+    else if (event.type === 'streamerState') {
+      this.streamerState = event.to;
+      if (event.to === 'REACTING') this.playVariant(['VOX_WREN_GASP_1', 'VOX_WREN_GASP_2']);
+    }
     else if (event.type === 'ended') this.playOutcome(event.outcome === 'clipped');
   }
 

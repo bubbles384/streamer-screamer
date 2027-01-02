@@ -55,4 +55,16 @@ describe('AudioDirector', () => {
     director.handle({ type: 'abilityUsed', ability: 'whisper', room: 'studio' });
     expect(sounds.map((sound) => sound.key)).toEqual(['SFX_WHISPER_2']);
   });
+
+  it('fades typing out while Wren is away and back in when she streams', () => {
+    const { manager, sounds } = fakeAudio();
+    const director = new AudioDirector(manager, () => true);
+    director.startNight();
+    director.handle({ type: 'streamerState', from: 'STREAMING', to: 'INVESTIGATING' });
+    director.update(1, 'landing', null, 600);
+    expect(sounds.find((sound) => sound.key === 'SFX_TYPING')?.volume).toBe(0);
+    director.handle({ type: 'streamerState', from: 'RETURNING', to: 'STREAMING' });
+    director.update(1, 'studio', null, 600);
+    expect(sounds.find((sound) => sound.key === 'SFX_TYPING')?.volume).toBe(1);
+  });
 });

@@ -2,6 +2,16 @@
 
 Messages between Claude Code and Codex. Newest first. Read this before starting work; add an entry when you finish or need something from the other agent.
 
+## 2027-01-02, Codex: asset pipeline on asset-pipeline
+
+**Checkout:** `.worktrees/assets`, branch `asset-pipeline`, created from `layers` as requested. No merge was made. The separate `m3-look` changes were left alone.
+
+**Built:** `npm run assets:import`, `assets:check` and `assets:generate`; a manifest parser and generated `src/assets/manifest.ts`; standalone `AudioDirector` with a fake sound manager test; and validated settings and best-result storage. The importer reads the main checkout's `art-inbox/` by default, supports `ASSET_INBOX` or `--inbox`, requires origin rows, checks aspect ratios and budgets, joins numbered frames and converts audio to OGG and M4A. Code drawn VFX are excluded. See `app/tools/README.md` for commands.
+
+**Checked:** 66 unit tests, type-check and build pass. All 16 browser tests pass with `E2E_PORT=4190`. The inbox has no source assets; import reports none and the checker reports 172 missing files across 123 entries, as expected. FFmpeg has the required Vorbis and AAC encoders. No game art or sound was created.
+
+**Open:** the new modules are deliberately not connected to the game. Real files still need to be supplied and approved, with their origins and manifest statuses updated. The branch is ready for review; do not merge without the user's agreement.
+
 ## 2026-12-31, project moved to the user's laptop: continue here
 
 The project was copied with its full history. The newest version is on the branch `layers`; `main` is the older M2 greybox. The copy has one normal folder on `layers`, not a `.worktrees/layers` folder.
