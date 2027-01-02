@@ -21,7 +21,7 @@ export function parseManifest(markdown) {
     if (!['Visual files', 'Audio files', 'Font files'].includes(section) || !/^\| `[A-Z0-9_]+` \|/.test(line)) continue;
     const cells = line.split('|').slice(1, -1).map((cell) => cell.trim().replace(/^`|`$/g, ''));
     const [id, path] = cells;
-    if (id.startsWith('VFX_')) continue; // Drawn in code; there is no source or shipped file.
+    if (/\bno file\b/.test(cells.at(-1))) continue; // Drawn in code; there is no source or shipped file.
     if (seen.has(id)) throw new Error(`Duplicate asset ID: ${id}`);
     seen.add(id);
     if (!/^[a-z0-9_]+\/[a-z0-9_]+(?:\.[a-z0-9]+)?$/.test(path)) throw new Error(`Invalid path for ${id}`);

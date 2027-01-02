@@ -5,11 +5,11 @@ import sharp from 'sharp';
 // @ts-expect-error The command line tools are native Node modules.
 import { generatedFile, parseManifest, renderManifest } from '../../tools/asset-manifest.mjs';
 // @ts-expect-error The command line tools are native Node modules.
-import { convert, parseOrigins, planImport } from '../../tools/asset-import.mjs';
+import { convert, fitImage, parseOrigins, planImport } from '../../tools/asset-import.mjs';
 // @ts-expect-error The command line tools are native Node modules.
 import { checkAssets } from '../../tools/asset-check.mjs';
 // @ts-expect-error The command line tools are native Node modules.
-import { parseAudioInfo } from '../../tools/asset-media.mjs';
+import { parseAudioInfo, probeAudio, runFfmpeg } from '../../tools/asset-media.mjs';
 
 const document = readFileSync(resolve('../docs/ASSET_MANIFEST.md'), 'utf8');
 
@@ -22,7 +22,8 @@ describe('asset pipeline', () => {
     expect(assets.find((asset: { id: string }) => asset.id === 'MUS_NIGHT_L1')).toMatchObject({
       path: 'mus/mus_night_l1', kind: 'audio', lengthMs: 48000, channels: 2, loop: true,
     });
-    expect(assets.some((asset: { id: string }) => asset.id.startsWith('VFX_'))).toBe(false);
+    // Only the boards Wren nails up need a file; the other effects are drawn in code.
+    expect(assets.filter((asset: { id: string }) => asset.id.startsWith('VFX_')).map((asset: { id: string }) => asset.id)).toEqual(['VFX_SECURED']);
     expect(renderManifest(assets)).toContain('EXP_WREN_NEUTRAL');
     expect(readFileSync(generatedFile, 'utf8')).toBe(renderManifest(assets));
   });
@@ -37,12 +38,8 @@ describe('asset pipeline', () => {
     expect(() => planImport(asset, ['EXP_WREN_NEUTRAL.png', 'EXP_WREN_NEUTRAL_1.png'], origins)).toThrow();
   });
 
-  it('rejects stretching and reports absent files', async () => {
+  it('reports absent files', async () => {
     const asset = parseManifest(document).find((entry: { id: string }) => entry.id === 'ENV_STUDIO');
-    // @ts-expect-error The command line tools are native Node modules.
-    const { assertAspect } = await import('../../tools/asset-import.mjs');
-    expect(() => assertAspect(640, 450, 640, 450)).not.toThrow();
-    expect(() => assertAspect(640, 400, 640, 450)).toThrow(/stretch|aspect/i);
     const issues = await checkAssets([asset], '/path/that/does/not/exist');
     expect(issues).toEqual([expect.objectContaining({ id: 'ENV_STUDIO', problem: 'missing' })]);
   });
@@ -57,6 +54,41 @@ describe('asset pipeline', () => {
       await convert(asset, { mode: 'frames', files: ['TEST_1.png', 'TEST_2.png'] }, dir, [join(dir, 'sheet.webp')]);
       expect(await checkAssets([asset], dir)).toEqual([]);
       expect(await sharp(join(dir, 'sheet.webp')).metadata()).toMatchObject({ width: 4, height: 2, format: 'webp' });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it('trims small differences from rooms and portraits but refuses big ones', () => {
+    const find = (id: string) => parseManifest(document).find((entry: { id: string }) => entry.id === id);
+    expect(fitImage(find('ENV_STUDIO'), 1184, 864, 'single')).toMatchObject({ width: 640, height: 450, still: false });
+    expect(fitImage(find('ENV_STUDIO'), 1184, 864, 'single').cropped).toBeGreaterThan(0);
+    expect(() => fitImage(find('ENV_STUDIO'), 1024, 1024, 'single')).toThrow(/shape/i);
+    expect(() => fitImage(find('CHR_HUSH_STUDIO'), 1000, 1000, 'single')).toThrow(/shape/i);
+  });
+
+  it('uses one portrait as a still for every frame, and keeps real sheets', () => {
+    const neutral = parseManifest(document).find((entry: { id: string }) => entry.id === 'EXP_WREN_NEUTRAL');
+    expect(fitImage(neutral, 1344, 768, 'single')).toMatchObject({ width: 480, height: 270, still: true });
+    expect(fitImage(neutral, 1920, 540, 'single')).toMatchObject({ width: 960, height: 270, still: false });
+    expect(fitImage(neutral, 1344, 768, 'frames')).toMatchObject({ width: 480, height: 270, still: false });
+  });
+
+  it('cuts silence and extra length from a recording, and delivers 44.1 kHz', async () => {
+    const dir = mkdtempSync(join(process.cwd(), '.asset-test-'));
+    try {
+      const made = runFfmpeg(['-y', '-f', 'lavfi', '-i', 'sine=frequency=300:duration=3:sample_rate=48000', '-af', 'adelay=2000', join(dir, 'K.wav')]);
+      expect(made.status).toBe(0);
+      const asset = { id: 'K', kind: 'audio', format: 'OGG + M4A', path: 'k', lengthMs: 1500, channels: 1, loop: false, maxKB: 100 };
+      const out = [join(dir, 'k.ogg'), join(dir, 'k.m4a')];
+      await convert(asset, { mode: 'single', files: ['K.wav'] }, dir, out);
+      expect(await checkAssets([asset], dir)).toEqual([]);
+      expect(probeAudio(out[0]).lengthMs).toBeGreaterThan(1400);
+      for (const file of out) expect(runFfmpeg(['-i', file]).stderr).toContain('44100 Hz');
+      // Sound starts straight away, so the knock lands with the picture.
+      const level = runFfmpeg(['-i', out[0], '-t', '0.2', '-af', 'volumedetect', '-f', 'null', '-']).stderr;
+      expect(Number(/mean_volume: (-?[\d.]+)/.exec(level)![1])).toBeGreaterThan(-40);
+      expect(runFfmpeg(['-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', '1', join(dir, 'S.wav')]).status).toBe(0);
+      await expect(convert(asset, { mode: 'single', files: ['S.wav'] }, dir, out)).rejects.toThrow(/silent/i);
+      await expect(convert({ ...asset, loop: true }, { mode: 'single', files: ['K.wav'] }, dir, out)).rejects.toThrow(/length/i);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 

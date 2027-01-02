@@ -34,10 +34,21 @@ export function parseOrigins(csv) {
   return result;
 }
 
-export function assertAspect(width, height, targetWidth, targetHeight) {
-  if (!width || !height || width * targetHeight !== height * targetWidth) {
-    throw new Error(`Aspect ratio ${width}x${height} would stretch to ${targetWidth}x${targetHeight}`);
-  }
+const MAX_CROP = 0.12;
+
+/**
+ * Decides the output size for one source picture. Rooms and portraits may lose up to 12% at the edges,
+ * because image tools rarely give exact shapes. Anything else must match, and nothing is ever stretched.
+ * One portrait for an animated asset becomes a still that fills every frame.
+ */
+export function fitImage(asset, width, height, mode) {
+  const crop = (w, h) => 1 - Math.min((width / height) / (w / h), (w / h) / (width / height));
+  const allowed = /^(ENV|EXP)_/.test(asset.id) ? MAX_CROP : 0.002;
+  const sheet = mode === 'single' && crop(asset.width, asset.height) <= allowed;
+  const frame = crop(asset.frameWidth, asset.frameHeight) <= allowed;
+  if (!sheet && !frame) throw new Error(`Wrong shape: ${width}x${height}. It needs the shape ${asset.frameWidth}x${asset.frameHeight}`);
+  const [w, h] = sheet ? [asset.width, asset.height] : [asset.frameWidth, asset.frameHeight];
+  return { width: w, height: h, cropped: crop(w, h), still: mode === 'single' && !sheet && asset.frames > 1, small: width < w || height < h };
 }
 
 export function planImport(asset, files, origins) {
@@ -65,6 +76,7 @@ export function planImport(asset, files, origins) {
 
 export async function convert(asset, plan, inbox, stage) {
   const inputs = plan.files.map((file) => join(inbox, file));
+  const notes = [];
   if (asset.kind === 'image' && ['WebP', 'PNG'].includes(asset.format)) {
     const pieces = [];
     for (const input of inputs) {
@@ -72,12 +84,14 @@ export async function convert(asset, plan, inbox, stage) {
       const meta = await sharp(input).metadata();
       const rotated = [5, 6, 7, 8].includes(meta.orientation);
       const width = rotated ? meta.height : meta.width, height = rotated ? meta.width : meta.height;
-      const targetW = plan.mode === 'frames' ? asset.frameWidth : asset.width;
-      const targetH = plan.mode === 'frames' ? asset.frameHeight : asset.height;
-      assertAspect(width, height, targetW, targetH);
-      pieces.push(await image.resize(targetW, targetH, { fit: 'inside' }).png().toBuffer());
+      const fit = fitImage(asset, width, height, plan.mode);
+      if (fit.cropped > 0.002) notes.push(`trimmed ${(fit.cropped * 100).toFixed(1)}% at the edges`);
+      if (fit.small) notes.push('source is smaller than needed, so it may look soft');
+      if (fit.still) notes.push('one picture used as a still for every frame');
+      const piece = await image.resize(fit.width, fit.height, { fit: 'cover' }).png().toBuffer();
+      for (let copy = 0; copy < (fit.still ? asset.frames : 1); copy++) pieces.push(piece);
     }
-    const sheet = plan.mode === 'frames'
+    const sheet = pieces.length > 1
       ? sharp({ create: { width: asset.width, height: asset.height, channels: 4, background: '#00000000' } })
         .composite(pieces.map((input, index) => ({ input, left: index * asset.frameWidth, top: 0 })))
       : sharp(pieces[0]);
@@ -85,14 +99,21 @@ export async function convert(asset, plan, inbox, stage) {
     else await sheet.png().toFile(stage[0]);
   } else if (asset.kind === 'audio') {
     const info = probeAudio(inputs[0]);
-    if (info.lengthMs > asset.lengthMs + 100 || (asset.loop && Math.abs(info.lengthMs - asset.lengthMs) > 100)) {
-      throw new Error(`Audio length ${info.lengthMs}ms does not match ${asset.lengthMs}ms; edit the source first`);
+    if (asset.loop && Math.abs(info.lengthMs - asset.lengthMs) > 100) {
+      throw new Error(`Loop length is ${info.lengthMs / 1000} s but must be ${asset.lengthMs / 1000} s; edit the source first`);
     }
+    // One-shot sounds start at the first audible moment and fade out at their time limit.
+    const seconds = asset.lengthMs / 1000;
+    const trim = asset.loop ? [] : ['-af', `silenceremove=start_periods=1:start_threshold=-45dB,atrim=end=${seconds},afade=t=out:st=${seconds - 0.05}:d=0.05`];
     for (let i = 0; i < stage.length; i++) {
       const codec = i === 0 ? ['-c:a', 'libvorbis', '-q:a', '3'] : ['-c:a', 'aac', '-b:a', asset.channels === 2 ? '96k' : '48k'];
-      const result = runFfmpeg(['-y', '-i', inputs[0], '-vn', '-ac', String(asset.channels), ...codec, stage[i]]);
+      const result = runFfmpeg(['-y', '-i', inputs[0], '-vn', '-ac', String(asset.channels), '-ar', '44100', ...trim, ...codec, stage[i]]);
       if (result.status !== 0) throw new Error(`Audio conversion failed: ${result.stderr.slice(-500)}`);
     }
+    let length = 0;
+    try { length = probeAudio(stage[0]).lengthMs; } catch { /* Nothing audible was left to write. */ }
+    if (length < 30) throw new Error('The recording is silent or too quiet');
+    if (!asset.loop && info.lengthMs > length + 100) notes.push(`cut from ${info.lengthMs / 1000} s to ${length / 1000} s`);
   } else {
     if (asset.kind === 'image') {
       if (extname(inputs[0]).toLowerCase() !== '.svg') throw new Error('SVG output requires an SVG source');
@@ -103,6 +124,7 @@ export async function convert(asset, plan, inbox, stage) {
   }
   const oversized = stage.filter((file) => statSync(file).size > asset.maxKB * 1024);
   if (oversized.length) throw new Error(`Output exceeds ${asset.maxKB} KB per file; reduce the source or encoding size`);
+  return notes;
 }
 
 function defaultInbox() {
@@ -137,9 +159,9 @@ async function main() {
       const outputs = paths.map((path) => join(appRoot, 'public/assets', path));
       if (!args.includes('--replace') && outputs.some(existsSync)) throw new Error('Output exists; use --replace to replace it');
       const staged = paths.map((path) => join(temp, basename(path)));
-      await convert(asset, plan, inbox, staged);
+      const notes = await convert(asset, plan, inbox, staged);
       outputs.forEach((output, index) => { mkdirSync(dirname(output), { recursive: true }); copyFileSync(staged[index], output); });
-      console.log(`${id}: imported ${paths.join(', ')}`);
+      console.log(`${id}: imported ${paths.join(', ')}${notes.length ? ` (${[...new Set(notes)].join('; ')})` : ''}`);
     } catch (error) { console.error(`${id}: ${error.message}`); failures++; }
     finally { rmSync(temp, { recursive: true, force: true }); }
   }

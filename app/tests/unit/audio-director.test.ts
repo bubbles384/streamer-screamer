@@ -56,6 +56,35 @@ describe('AudioDirector', () => {
     expect(sounds.map((sound) => sound.key)).toEqual(['SFX_WHISPER_2']);
   });
 
+  it('never repeats a whisper straight away, whatever plays in between', () => {
+    const { manager, sounds } = fakeAudio();
+    const director = new AudioDirector(manager, () => true);
+    for (let use = 0; use < 4; use += 1) {
+      director.handle({ type: 'abilityUsed', ability: 'whisper', room: 'studio' });
+      director.play('SFX_DRIFT');
+      director.play('SFX_SWITCH');
+    }
+    const whispers = sounds.map((sound) => sound.key).filter((key) => key.startsWith('SFX_WHISPER'));
+    for (let index = 1; index < whispers.length; index += 1) expect(whispers[index]).not.toBe(whispers[index - 1]);
+  });
+
+  it('whimpers instead of gasping once Wren is terrified', () => {
+    const { manager, sounds } = fakeAudio();
+    const director = new AudioDirector(manager, () => true);
+    director.startNight();
+    director.update(3, 'studio');
+    director.handle({ type: 'streamerState', from: 'STREAMING', to: 'REACTING' });
+    expect(sounds.at(-1)!.key).toBe('VOX_WREN_WHIMPER');
+  });
+
+  it('softens the ending stings as well as the scream', () => {
+    const { manager, sounds } = fakeAudio();
+    const director = new AudioDirector(manager, () => true);
+    director.setSettings({ ...DEFAULT_SAVE.settings, softenSounds: true });
+    director.playOutcome(false);
+    expect(sounds.at(-1)!.volume).toBeCloseTo(0.251, 2);
+  });
+
   it('fades typing out while Wren is away and back in when she streams', () => {
     const { manager, sounds } = fakeAudio();
     const director = new AudioDirector(manager, () => true);

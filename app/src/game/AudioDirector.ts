@@ -46,6 +46,8 @@ export class AudioDirector {
   private voiceDuck = false;
   private voices = 0;
   private variation = 0;
+  private readonly lastVariant = new Map<AudioId, number>();
+  private tier: 0 | 1 | 2 | 3 = 0;
   private ending: EndingPhase = null;
   private night = false;
   private streamerState: StreamerState = 'STREAMING';
@@ -67,6 +69,7 @@ export class AudioDirector {
     this.night = true;
     this.ending = null;
     this.streamerState = 'STREAMING';
+    this.tier = 0;
     const loops: AudioId[] = [...MUSIC, ...Object.values(AMBIENCE), 'SFX_TYPING', 'VOX_WREN_BREATH_CALM', 'VOX_WREN_BREATH_FEAR'];
     // Create every layer first, then start them in the same event loop turn.
     for (const key of loops) {
@@ -97,6 +100,7 @@ export class AudioDirector {
   update(tier: 0 | 1 | 2 | 3, room: RoomId, ending: EndingPhase = null, deltaMs = 50): void {
     const previousEnding = this.ending;
     this.ending = ending;
+    this.tier = tier;
     if (this.night) {
       const targets = new Map<AudioId, number>([
         ['MUS_NIGHT_L1', 1], ['MUS_NIGHT_L2', tier >= 1 ? 1 : 0], ['MUS_NIGHT_L3', tier >= 2 ? 1 : 0],
@@ -159,7 +163,7 @@ export class AudioDirector {
     else if (event.type === 'chatMessage') this.play('SFX_UI_CHAT', 0.5);
     else if (event.type === 'streamerState') {
       this.streamerState = event.to;
-      if (event.to === 'REACTING') this.playVariant(['VOX_WREN_GASP_1', 'VOX_WREN_GASP_2']);
+      if (event.to === 'REACTING') this.playVariant(this.tier === 3 && this.available('VOX_WREN_WHIMPER') ? ['VOX_WREN_WHIMPER'] : ['VOX_WREN_GASP_1', 'VOX_WREN_GASP_2']);
     }
     else if (event.type === 'ended') this.playOutcome(event.outcome === 'clipped');
   }
@@ -180,9 +184,12 @@ export class AudioDirector {
   }
 
   private playVariant(keys: readonly AudioId[]): void {
-    for (let offset = 0; offset < keys.length; offset++) {
-      const key = keys[(this.variation + offset) % keys.length]!;
-      if (this.available(key)) { this.play(key); return; }
+    // Each group keeps its own place, so other sounds cannot cause an immediate repeat.
+    const last = this.lastVariant.get(keys[0]!) ?? -1;
+    for (let offset = 1; offset <= keys.length; offset++) {
+      const index = (last + offset) % keys.length;
+      const key = keys[index]!;
+      if (this.available(key)) { this.lastVariant.set(keys[0]!, index); this.play(key); return; }
     }
   }
 
@@ -206,7 +213,7 @@ export class AudioDirector {
     const bus = this.settings[item.bus];
     const duck = (item.bus === 'music' || item.key.startsWith('AMB_')) && (this.voiceDuck || this.voices > 0) ? DUCK : 1;
     const windup = item.loop && this.ending === 'windup' ? 0 : 1;
-    const soften = this.settings.softenSounds && /^(SFX_SCREAM_|VOX_WREN_(SCREAM|GASP|WHIMPER))/.test(item.key) ? SOFTEN : 1;
+    const soften = this.settings.softenSounds && /^(SFX_SCREAM_|VOX_WREN_(SCREAM|GASP|WHIMPER)|MUS_(WIN|LOSS))/.test(item.key) ? SOFTEN : 1;
     const gain = item.loop ? this.gains.get(item.key) ?? 0 : 1;
     return Math.max(0, Math.min(1, item.level * gain * this.settings.master ** 2 * bus ** 2 * duck * windup * soften));
   }
