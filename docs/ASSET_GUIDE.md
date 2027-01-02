@@ -104,7 +104,7 @@ For the talking frame, edit each one again: *"Same picture, mouth slightly open 
 
 Make several in one picture so they match: *"A sheet of separate objects on a plain magenta background, evenly spaced, straight-on view:"* then list them from the "Interactive objects" table in the Bible. Cut them apart afterwards.
 
-**You do not need to make** glows, smoke, sound rings, static, icons or the logo. They are simple shapes that can be drawn in code; ask Claude Code or Codex.
+**You do not need to make** glows, smoke, sound rings, static, icons or the logo. Lamp glow, smoke, sound rings, dust, torch and static are already drawn in code.
 
 ## 5. Sound
 
@@ -146,9 +146,9 @@ Play the three layers together before accepting them. If they clash, keep L1 and
 
 ## 6. Handing files over
 
-1. Save the largest version you can, with the same shape as the Bible lists. Never stretch a picture to fit.
-2. Name it with its ID, for example `ENV_STUDIO.png` or `SFX_KNOCK_LANDING.wav`. Two-frame pictures are `EXP_WREN_UNEASY_1.png` and `EXP_WREN_UNEASY_2.png`.
-3. Put it in the `art-inbox` folder. The import tool resizes and converts it. You do not need to.
+1. Save the largest version you can. Rooms and portraits only need to be close to the listed shape, because the import tool trims up to 12% at the edges. Never stretch a picture to fit.
+2. Name it with its ID, for example `ENV_STUDIO.png` or `SFX_KNOCK_LANDING.wav`. Two-frame pictures are `EXP_WREN_UNEASY_1.png` and `EXP_WREN_UNEASY_2.png`; one picture named `EXP_WREN_UNEASY.png` also works as a still.
+3. Put it in the `art-inbox` folder. The import tool resizes and converts it. It also removes silence from the start of single sounds and cuts them to length. Loops, such as music and room hum, must already be the exact length. You do not need to.
 4. Add one line to `art-inbox/ORIGINS.csv`: file name, tool or person, plan or licence, date, and the prompt or link.
 
 ## 7. Order of work

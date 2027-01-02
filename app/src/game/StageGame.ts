@@ -8,6 +8,9 @@ import type { GameSession } from '../session/GameSession';
 import type { StageGameHandle } from '../session/gameFactory';
 import type { AbilityId, AnchorId, GameState, RoomId } from '../sim/types';
 
+import { Atmosphere } from './Atmosphere';
+import { FLICKER_MS, flickerDip } from './light';
+
 const INK = 0x0b0d14;
 const HUSH = 0xa9d6c2;
 const VIOLET = 0x8e6bd8;
@@ -19,7 +22,7 @@ const ANCHOR_NAMES: Record<AnchorId, string> = {
   'living.light': 'Floor lamp', 'living.nudge': 'Rocking chair', 'living.knock': 'Front door', 'living.surface': 'TV',
   'kitchen.light': 'Pendant lamp', 'kitchen.nudge': 'Mug', 'kitchen.knock': 'Cabinet', 'kitchen.surface': 'Window',
 };
-const EFFECT_MS = 1500;
+const EFFECT_MS = FLICKER_MS;
 const APPARITION_MS = 3000;
 interface Effect { ability: AbilityId; room: RoomId; anchor?: AnchorId; ageMs: number }
 const ROOM_ORDER = Object.keys(ROOMS) as RoomId[];
@@ -45,6 +48,9 @@ class NightScene extends Phaser.Scene {
   private visualEndingMs = 0;
   private effects: Effect[] = [];
   private reducedFlashing = false;
+  private atmosphere!: Atmosphere;
+  /** Outlines and scare cues, drawn above the room shadows so they stay readable. */
+  private cues!: Phaser.GameObjects.Graphics;
   private targetLabel!: Phaser.GameObjects.Text;
   private stopListening: () => void = () => undefined;
 
@@ -60,6 +66,8 @@ class NightScene extends Phaser.Scene {
     this.drawHouse(background);
     const dynamic = this.add.graphics();
     Object.defineProperty(this, 'dynamic', { value: dynamic });
+    this.atmosphere = new Atmosphere(this);
+    this.cues = this.add.graphics().setDepth(0.8);
     this.feedLabel = this.add.text(1468, 20, '', { fontFamily: 'Arial', fontSize: '20px', color: '#c8b7e4', letterSpacing: 2 }).setDepth(2);
     this.targetLabel = this.add.text(0, 0, '', { fontFamily: 'Arial', fontSize: '22px', color: '#a9d6c2', backgroundColor: '#0b0d14', padding: { x: 8, y: 4 } }).setDepth(3).setOrigin(0.5, 0).setVisible(false);
     this.stopListening = this.session.onEvents((events) => {
@@ -88,7 +96,7 @@ class NightScene extends Phaser.Scene {
       this.drawHouse(this.background);
     }
     this.previousState = state;
-    this.drawDynamic(state);
+    this.drawDynamic(state, running ? delta : 0);
   }
 
   setSelection(ability: AbilityId | null): void {
@@ -204,14 +212,13 @@ class NightScene extends Phaser.Scene {
     graphics.fillStyle(0x5b5147, 1).fillRect(860, 754, 560, 106);
   }
 
-  private drawDynamic(state: GameState): void {
+  private drawDynamic(state: GameState, deltaMs: number): void {
     const graphics = this.dynamic;
     graphics.clear();
+    const cues = this.cues;
+    cues.clear();
+    const dips: Partial<Record<RoomId, number>> = {};
 
-    for (const roomId of ROOM_ORDER) {
-      const room = ROOMS[roomId];
-      if (state.lights[roomId]) graphics.fillStyle(LAMP, 0.07).fillRect(room.x + 4, room.y + 28, room.width - 8, room.height - 32);
-    }
     for (const [id, anchor] of Object.entries(ANCHORS) as Array<[AnchorId, (typeof ANCHORS)[AnchorId]]>) {
       const effect = this.effects.find((entry) => entry.anchor === id);
       const shaking = effect && (effect.ability === 'nudge' || effect.ability === 'knock') && effect.ageMs < 500;
@@ -225,23 +232,23 @@ class NightScene extends Phaser.Scene {
     for (const roomId of ROOM_ORDER) {
       const room = ROOMS[roomId];
       const flicker = this.effects.find((entry) => entry.ability === 'flicker' && entry.room === roomId);
-      // Three dips over 1.5 s stays within the limit of 3 flashes a second; reduced flashing fades once.
-      const dip = flicker ? Math.sin((flicker.ageMs / EFFECT_MS) * Math.PI * (this.reducedFlashing ? 1 : 3)) ** 2 : 0;
+      const dip = flicker ? flickerDip(flicker.ageMs, this.reducedFlashing) : 0;
+      dips[roomId] = dip;
       const darkness = state.lights[roomId] ? dip * 0.6 : 0.7;
       if (darkness > 0) graphics.fillStyle(INK, darkness).fillRect(room.x + 3, room.y + 28, room.width - 6, room.height - 31);
     }
-    this.drawEffects(graphics);
+    this.drawEffects(graphics, cues);
 
     const target = this.selectedAbility ? candidates(state, this.selectedAbility)[this.targetIndex] : undefined;
     if (target) {
       const anchor = ANCHORS[target];
-      graphics.lineStyle(5, HUSH, 1).strokeRoundedRect(anchor.x - anchor.width / 2 - 6, anchor.y - anchor.height / 2 - 6, anchor.width + 12, anchor.height + 12, 8);
+      cues.lineStyle(5, HUSH, 1).strokeRoundedRect(anchor.x - anchor.width / 2 - 6, anchor.y - anchor.height / 2 - 6, anchor.width + 12, anchor.height + 12, 8);
       const labelX = Phaser.Math.Clamp(anchor.x, ROOMS[anchor.room].x + 90, ROOMS[anchor.room].x + ROOMS[anchor.room].width - 90);
       this.targetLabel.setText(ANCHOR_NAMES[target]).setPosition(labelX, Math.min(anchor.y + anchor.height / 2 + 12, ROOMS[anchor.room].floorY - 30)).setVisible(true);
     } else this.targetLabel.setVisible(false);
 
     const hushRoom = ROOMS[state.hushRoom];
-    graphics.lineStyle(5, HUSH, 0.75).strokeRect(hushRoom.x + 6, hushRoom.y + 6, hushRoom.width - 12, hushRoom.height - 12);
+    cues.lineStyle(4, HUSH, 0.6).strokeRect(hushRoom.x + 6, hushRoom.y + 6, hushRoom.width - 12, hushRoom.height - 12);
 
     const wren = state.wren;
     let drawnRoom = wren.room;
@@ -259,9 +266,8 @@ class NightScene extends Phaser.Scene {
       const toX = STAIRS_X[to];
       graphics.lineStyle(2, 0xaaa08e, 0.5).lineBetween(fromX, ROOMS[from].floorY - 100, toX, ROOMS[to].floorY - 100);
     }
+    this.atmosphere.update(state, deltaMs, dips, this.reducedFlashing, { x: drawnX, y: wrenY });
     if (state.torch && !state.ending) {
-      const reach = wren.facing * 250;
-      graphics.fillStyle(0xf3e3b0, 0.2).fillTriangle(drawnX + wren.facing * 40, wrenY - 130, drawnX + reach, wrenY - 215, drawnX + reach, wrenY - 25);
       graphics.fillStyle(0xf3e3b0, 1).fillRect(drawnX + wren.facing * 40 - 12, wrenY - 136, 24, 12);
     }
     // Shapes below are drawn around a foot position of (0, 0), then scaled to Wren's 264 px height.
@@ -279,7 +285,7 @@ class NightScene extends Phaser.Scene {
     if (onWebcam && !state.ending) this.drawHush(graphics, 1815, 258, 215, Math.min(1, onWebcam.ageMs / 800) * 0.9);
   }
 
-  private drawEffects(graphics: Phaser.GameObjects.Graphics): void {
+  private drawEffects(graphics: Phaser.GameObjects.Graphics, cues: Phaser.GameObjects.Graphics): void {
     for (const effect of this.effects) {
       const anchor = effect.anchor ? ANCHORS[effect.anchor] : null;
       const room = ROOMS[effect.room];
@@ -287,9 +293,22 @@ class NightScene extends Phaser.Scene {
       if (effect.ability === 'knock' || effect.ability === 'nudge') {
         const x = anchor?.x ?? room.centerX;
         const y = anchor?.y ?? room.floorY;
-        graphics.lineStyle(4, HUSH, 1 - t).strokeCircle(x, y, 40 + t * (effect.ability === 'knock' ? 130 : 60));
+        // Broken sound rings that spread from the object.
+        for (let ring = 0; ring < (effect.ability === 'knock' ? 3 : 2); ring += 1) {
+          const spread = t * 1.3 - ring * 0.15;
+          if (spread <= 0 || spread >= 1) continue;
+          const radius = 34 + spread * (effect.ability === 'knock' ? 130 : 60);
+          cues.lineStyle(4, HUSH, 0.9 * (1 - spread));
+          for (let arc = 0; arc < 5; arc += 1) cues.beginPath().arc(x, y, radius, arc * 1.257 + ring * 0.5, arc * 1.257 + ring * 0.5 + 0.85).strokePath();
+        }
       } else if (effect.ability === 'whisper') {
-        for (let wisp = 0; wisp < 3; wisp += 1) graphics.lineStyle(4, HUSH, 0.8 * (1 - t)).strokeEllipse(room.centerX + (wisp - 1) * 70 + t * 40, room.floorY - 170 - t * 60, 90, 24);
+        for (let wisp = 0; wisp < 3; wisp += 1) {
+          const points = Array.from({ length: 14 }, (_, i) => new Phaser.Math.Vector2(
+            room.centerX - 130 + i * 20 + t * 50,
+            room.floorY - 130 - wisp * 34 - t * 50 + Math.sin(i * 0.65 + wisp * 1.4 + t * 5) * (7 + i * t),
+          ));
+          cues.lineStyle(7 - wisp * 2, HUSH, 0.65 * Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.1))).strokePoints(points);
+        }
       } else if (effect.ability === 'apparition' && anchor) {
         const alpha = Math.min(1, effect.ageMs / 800) * 0.9;
         if (effect.anchor !== 'studio.surface') this.drawHush(graphics, anchor.x, anchor.y + anchor.height / 2 - 4, anchor.height - 14, alpha);

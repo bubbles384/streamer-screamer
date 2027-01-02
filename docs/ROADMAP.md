@@ -7,8 +7,8 @@ Version 1.0, 2026-12-31. Milestones are ordered by risk and each ends with somet
 | **M0 Foundation** | `app/` scaffold, pinned versions, shared stage scaling, one Phaser instance under React, test setup | **Complete:** build, type-check, unit and browser tests pass; React StrictMode effect remount leaves one canvas |
 | **M1 Simulation** | All rules in `sim/` and `data/`, no graphics | **Complete:** deterministic simulation systems, GDD formula and state tests, import and anchor geometry checks; 40-seed patient baseline wins, spam walks out, idle signs off |
 | **M2 Playable greybox** | Full night with shapes, HUD, captions, all endings | **Greybox implemented; playtest gate pending:** at least 5 new players finish a night; most can explain why Suspicion rose and want another try |
-| **M2.5 Layers** | Scare combos, Wren's adaptation. Next candidate: three nights with a story | The user has played it and wants to keep it |
-| **M3 Art and audio** | Asset batches A, B, C, AudioDirector | Every batch A-C asset is `final` with an origin; budgets hold |
+| **M2.5 Layers** | Scare combos, Wren's adaptation. Next candidate: three nights with a story | **Complete:** the user played it on 2027-01-02 and kept it |
+| **M3 Art and audio** | **In progress.** Done: lighting, smoke, dust, torch and feed static, drawn in code. Left: asset batches A, B, C, AudioDirector | Every batch A-C asset is `final` with an origin; budgets hold |
 | **M4 Polish** | Finale, motion, comfort settings, teaching prompts, tuning | First-time win rate is 25-40%; flash, keyboard and caption checks pass |
 | **M5 Release** | Batch D, browser matrix, static hosting | No known blocking bugs; name and rights checks complete |
 
